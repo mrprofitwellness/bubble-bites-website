@@ -22,11 +22,11 @@ export default function ParentsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero title="You read the label. Good." intro="So do we. These are the questions parents ask about a chocolate bar for kids, with the plain answers." image="/images/clay/mascot-point.webp" world="#BFE6F7" />
-      <div className="px-5 pb-28 pt-8">
-        <div className="mx-auto max-w-6xl space-y-16 sm:space-y-24">
+      <div className="section">
+        <div className="mx-auto max-w-6xl space-y-[calc(var(--gap)/2)]">
         {faqs.map((g) => (
-          <section key={g.group} className="grid items-start gap-6 lg:grid-cols-[1fr_2fr]">
-            <h2 className="text-3xl font-bold leading-tight sm:text-4xl">{g.group}</h2>
+          <section key={g.group} className="grid items-start gap-x-12 gap-y-6 lg:grid-cols-[1fr_2fr]">
+            <h2 className="title-sm">{g.group}</h2>
             <Faq items={g.items} />
           </section>
         ))}

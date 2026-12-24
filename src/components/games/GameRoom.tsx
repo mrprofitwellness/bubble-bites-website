@@ -21,7 +21,7 @@ export default function GameRoom() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <div role="group" aria-label="Pick a game" className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
+      <div role="group" aria-label="Pick a game" className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-6">
         {games.map((g, i) => (
           <button
             key={g.id}
@@ -41,7 +41,7 @@ export default function GameRoom() {
         ))}
       </div>
 
-      <section ref={panel} aria-label={name} className="clay mt-8 scroll-mt-24 p-4 sm:p-8" style={{ "--c": clay } as React.CSSProperties}>
+      <section ref={panel} aria-label={name} className="clay mt-6 scroll-mt-24 p-4 sm:p-8" style={{ "--c": clay } as React.CSSProperties}>
         <h2 className="mb-2 text-center text-3xl sm:mb-4 font-bold sm:text-5xl">{name}</h2>
         <Game />
       </section>

@@ -58,7 +58,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-1">
             <Link href="/#contact" onClick={() => setOpen(false)} className="clay clay-sm clay-press clay-btn whitespace-nowrap !min-h-12 !px-4 !text-base [--c:var(--sun)]">
-              {box}
+              <span key={total} className={total ? "jelly" : ""}>{box}</span>
             </Link>
             <button
               ref={toggle}

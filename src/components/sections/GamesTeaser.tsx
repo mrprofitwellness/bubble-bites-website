@@ -3,10 +3,10 @@ import Link from "next/link";
 
 export default function GamesTeaser() {
   return (
-    <section className="px-5 pb-20 sm:pb-32">
-      <div className="clay mx-auto grid max-w-6xl items-center gap-8 p-7 [--c:var(--sky)] sm:p-12 md:grid-cols-[1.4fr_1fr]">
+    <section className="section">
+      <div data-reveal className="clay mx-auto grid max-w-6xl items-center panel gap-10 [--c:var(--sky)] md:grid-cols-[1.4fr_1fr]">
         <div>
-          <h2 className="text-4xl font-bold leading-[1.05] sm:text-6xl">Got two minutes? Play.</h2>
+          <h2 className="title">Got two minutes? Play.</h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed">Pop bubbles, match snacks and help our mascot dodge the grumpy sugar cubes.</p>
           <Link href="/games" className="clay clay-sm clay-press clay-btn mt-7 [--c:var(--sun)]">Play the games</Link>
         </div>

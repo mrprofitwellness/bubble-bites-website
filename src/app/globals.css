@@ -49,6 +49,7 @@
     font-family: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
     text-wrap: balance;
   }
+  p, li, dd { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .on-dark :focus-visible { outline-color: var(--sun); }
 }
@@ -56,6 +57,19 @@
 /* Clay: a soft lump lit from the top left. Set --c to its colour.
    Highlight, shade and cast shadow are all mixed from that colour. */
 @layer components {
+  /* One spacing system for every page.
+     --gap: the space between two sections. Each section carries half above and half below.
+     --head: from a section heading to its content. */
+  :root { --gap: clamp(5rem, 9vw, 8rem); --head: clamp(2.25rem, 4vw, 3.5rem); --wave: clamp(2.5rem, 5.5vw, 5rem); --drip: clamp(3.5rem, 7vw, 6rem); }
+  .section { padding: calc(var(--gap) / 2) 1.25rem; }
+  /* Coloured openings: room for the floating menu above, the wave below */
+  .section-hero { padding: calc(var(--gap) / 2 + 5.5rem) 1.25rem calc(var(--gap) / 2 + var(--wave)); }
+  .title { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 700; line-height: 1.05; }
+  .title-sm { font-size: clamp(1.875rem, 3.4vw, 2.75rem); font-weight: 700; line-height: 1.1; }
+  .under-title { margin-top: var(--head); }
+  .panel { padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .card { padding: clamp(1.5rem, 2.6vw, 2.25rem); }
+
   .clay {
     --c: var(--milk);
     --d: 1;
@@ -87,7 +101,7 @@
   .clay-press:active { transform: scale(1.04, .92); }
   .clay-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-    min-height: 3.5rem; padding: .75rem 1.75rem; border-radius: 999px;
+    min-height: 3.5rem; padding: .75rem 1.75rem; white-space: nowrap; border-radius: 999px;
     font-family: var(--font-fredoka), sans-serif; font-weight: 600; font-size: 1.125rem;
     color: var(--ink);
   }
@@ -120,14 +134,76 @@
 }
 .hop { animation: hop .6s ease-out; transform-origin: bottom; }
 .pop { animation: pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+@keyframes reveal-rise { from { opacity: 0; translate: 0 3.5rem; scale: .94 1.05; } 60% { opacity: 1; scale: 1.015 .985; } }
+@keyframes reveal-pop { from { opacity: 0; scale: .4; rotate: -25deg; } 50% { opacity: 1; } }
+@keyframes reveal-fan { from { opacity: 0; rotate: 0deg; translate: var(--from, 0) 2rem; } 40% { opacity: 1; } }
+@keyframes reveal-melt { from { transform: scaleY(.12); } 70% { transform: scaleY(1.08); } }
+@keyframes enter { from { translate: 0 1.75rem; scale: .97 1.05; } }
+
+/* Set by ScrollMotion */
+[data-motion="wait"] { opacity: 0; }
+[data-reveal="melt"][data-motion="wait"] { opacity: 1; transform: scaleY(.12); }
+[data-motion="in"] { animation: reveal-rise .75s cubic-bezier(.3, 1.35, .5, 1) var(--wait, 0ms) backwards; }
+[data-reveal="pop"][data-motion="in"], [data-reveal-each="pop"] > [data-motion="in"] { animation-name: reveal-pop; }
+[data-reveal-each="fan"] > [data-motion="in"] { animation-name: reveal-fan; animation-duration: .9s; }
+[data-reveal="melt"] { transform-origin: top; }
+[data-reveal="melt"][data-motion="in"] { animation: reveal-melt 1.8s cubic-bezier(.35, .1, .25, 1) backwards; }
+@media print { [data-motion="wait"] { opacity: 1; } }
+
+/* First thing on the page: moves in but is never invisible, so it doesn't delay reading */
+.enter { animation: enter .7s cubic-bezier(.3, 1.35, .5, 1) backwards; }
+
+/* Cards whose picture reacts when you point at them */
+.lively .toy { transition: translate .45s cubic-bezier(.34, 1.7, .5, 1), rotate .45s cubic-bezier(.34, 1.7, .5, 1), scale .45s cubic-bezier(.34, 1.7, .5, 1); }
+@media (hover: hover) { .lively:hover .toy { translate: 0 -.6rem; rotate: 4deg; scale: 1.05; } }
+
+/* Answers open smoothly where the browser supports it */
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .35s ease-out, content-visibility .35s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
+
 .rise { animation: rise 4s linear forwards; }
 .bob { animation: bob 5s ease-in-out infinite; }
 .jelly { animation: jelly .55s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bob, .jelly, .hop, .pop { animation: none; }
+  .bob, .jelly, .hop, .pop, .enter { animation: none; }
+  .lively .toy, details::details-content { transition: none; }
+  .lively:hover .toy { translate: none; rotate: none; scale: none; }
   /* Bubble Pop: bubbles fade in and out in place instead of floating up */
-  .rise { animation-name: appear; top: var(--y); }
+  @keyframes reveal-rise { from { opacity: 0; translate: 0 3.5rem; scale: .94 1.05; } 60% { opacity: 1; scale: 1.015 .985; } }
+@keyframes reveal-pop { from { opacity: 0; scale: .4; rotate: -25deg; } 50% { opacity: 1; } }
+@keyframes reveal-fan { from { opacity: 0; rotate: 0deg; translate: var(--from, 0) 2rem; } 40% { opacity: 1; } }
+@keyframes reveal-melt { from { transform: scaleY(.12); } 70% { transform: scaleY(1.08); } }
+@keyframes enter { from { translate: 0 1.75rem; scale: .97 1.05; } }
+
+/* Set by ScrollMotion */
+[data-motion="wait"] { opacity: 0; }
+[data-reveal="melt"][data-motion="wait"] { opacity: 1; transform: scaleY(.12); }
+[data-motion="in"] { animation: reveal-rise .75s cubic-bezier(.3, 1.35, .5, 1) var(--wait, 0ms) backwards; }
+[data-reveal="pop"][data-motion="in"], [data-reveal-each="pop"] > [data-motion="in"] { animation-name: reveal-pop; }
+[data-reveal-each="fan"] > [data-motion="in"] { animation-name: reveal-fan; animation-duration: .9s; }
+[data-reveal="melt"] { transform-origin: top; }
+[data-reveal="melt"][data-motion="in"] { animation: reveal-melt 1.8s cubic-bezier(.35, .1, .25, 1) backwards; }
+@media print { [data-motion="wait"] { opacity: 1; } }
+
+/* First thing on the page: moves in but is never invisible, so it doesn't delay reading */
+.enter { animation: enter .7s cubic-bezier(.3, 1.35, .5, 1) backwards; }
+
+/* Cards whose picture reacts when you point at them */
+.lively .toy { transition: translate .45s cubic-bezier(.34, 1.7, .5, 1), rotate .45s cubic-bezier(.34, 1.7, .5, 1), scale .45s cubic-bezier(.34, 1.7, .5, 1); }
+@media (hover: hover) { .lively:hover .toy { translate: 0 -.6rem; rotate: 4deg; scale: 1.05; } }
+
+/* Answers open smoothly where the browser supports it */
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .35s ease-out, content-visibility .35s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
+
+.rise { animation-name: appear; top: var(--y); }
   .clay, .clay-press:hover, .clay-press:active { transition: none; transform: none; }
 }

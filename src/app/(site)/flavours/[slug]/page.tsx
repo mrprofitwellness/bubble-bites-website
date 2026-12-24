@@ -28,7 +28,7 @@ export default async function FlavourPage({ params }: Props) {
 
   return (
     <>
-      <section className="relative overflow-hidden px-5 pb-24 pt-32 sm:pb-36 sm:pt-40" style={{ backgroundColor: p.world }}>
+      <section className="section-hero relative overflow-hidden" style={{ backgroundColor: p.world }}>
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <div className="relative mx-auto w-full max-w-md pb-6">
             <div className="clay absolute inset-x-0 bottom-0 h-1/4 !rounded-[50%]" style={clay} aria-hidden />
@@ -36,7 +36,7 @@ export default async function FlavourPage({ params }: Props) {
             <Image src={p.clayImage} alt="" width={400} height={400} sizes="130px" className="bob absolute right-[2%] top-[8%] h-auto w-[26%]" />
             <Image src={p.clayImage} alt="" width={400} height={400} sizes="100px" className="bob absolute left-[1%] top-[42%] h-auto w-[19%] [animation-delay:-2s]" />
           </div>
-          <div>
+          <div className="enter">
             <h1 className="text-[clamp(2.9rem,7vw,5.2rem)] font-bold leading-[.95] tracking-[-.02em]">{p.name}</h1>
             <p className="mt-3 font-display text-2xl font-medium">{p.tagline}</p>
             <p className="mt-5 max-w-lg text-lg leading-relaxed sm:text-xl">{notes.story}</p>
@@ -48,15 +48,15 @@ export default async function FlavourPage({ params }: Props) {
             <div className="max-w-sm"><AddToBox product={{ id: p.id, name: p.name }} /></div>
           </div>
         </div>
-        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-10 w-full sm:h-20" aria-hidden>
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-[var(--wave)] w-full" aria-hidden>
           <path fill="var(--sky-pale)" d="M0 90V46C120 4 250 4 370 40s240 44 370 8S980 0 1100 30s230 48 340 8v52Z" />
         </svg>
       </section>
 
-      <section className="px-5 pb-28 pt-10 sm:pb-40">
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.5fr_1fr]">
-          <div className="clay p-8 sm:p-12" style={clay}>
-            <h2 className="text-4xl font-bold sm:text-5xl">How it tastes</h2>
+      <section className="section">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.5fr_1fr]" data-reveal-each>
+          <div className="clay panel" style={clay}>
+            <h2 className="title-sm">How it tastes</h2>
             <dl className="mt-8 space-y-5">
               {[["First", notes.first], ["Then", notes.then], ["Last", notes.finish]].map(([when, what]) => (
                 <div key={when} className="grid items-baseline gap-x-4 sm:grid-cols-[5rem_1fr]">
@@ -66,8 +66,8 @@ export default async function FlavourPage({ params }: Props) {
               ))}
             </dl>
           </div>
-          <div className="clay p-8 sm:p-10">
-            <h2 className="text-3xl font-bold">Goes well with</h2>
+          <div className="clay panel">
+            <h2 className="title-sm">Goes well with</h2>
             <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-relaxed">
               {notes.pairs.map((x) => <li key={x}>{x}</li>)}
             </ul>
@@ -78,10 +78,10 @@ export default async function FlavourPage({ params }: Props) {
 
       <Nutrition only={p.id} />
 
-      <section className="px-5 pb-28 pt-32 sm:pt-52">
+      <section className="section !pb-[var(--gap)]">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-4xl font-bold sm:text-5xl">Meet the others</h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2">
+          <h2 className="title-sm">Meet the others</h2>
+          <ul data-reveal-each className="under-title grid gap-6 md:grid-cols-2">
             {products.filter((x) => x.id !== p.id).map((x) => (
               <li key={x.id}>
                 <Link href={`/flavours/${x.id}`} className="clay clay-press flex items-center gap-6 p-6" style={{ "--c": x.clay } as React.CSSProperties}>

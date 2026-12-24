@@ -11,28 +11,28 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="on-dark rounded-t-[2.5rem] bg-ink px-5 pb-10 pt-14 text-milk">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
-        <div className="max-lg:col-span-2">
+    <footer className="on-dark rounded-t-[2.5rem] bg-ink px-5 pb-10 pt-16 text-milk">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
+        <div className="max-lg:col-span-full">
           <Image src="/images/logos/logo-full.webp" alt="Bubble Bites" width={1200} height={668} sizes="224px" className="h-auto w-56" />
-          <p className="mt-4 max-w-xs leading-relaxed">{brandInfo.description}</p>
+          <p className="mt-5 max-w-xs leading-relaxed">{brandInfo.description}</p>
         </div>
         {columns.map((c) => (
           <nav key={c.title} aria-label={c.title}>
-            <h2 className="font-display text-xl font-bold text-sun">{c.title}</h2>
+            <h2 className="font-display mb-1.5 text-xl font-bold leading-none text-sun">{c.title}</h2>
             {c.links.map((l) => (
               <Link key={l.href} href={l.href} className={link}>{l.label}</Link>
             ))}
           </nav>
         ))}
-        <div className="max-lg:col-span-2">
-          <h2 className="font-display text-xl font-bold text-sun">Say hello</h2>
+        <div className="max-md:col-span-2">
+          <h2 className="font-display mb-1.5 text-xl font-bold leading-none text-sun">Say hello</h2>
           <a href={`mailto:${brandInfo.email}`} className={link}>{brandInfo.email}</a>
           <a href={`tel:${brandInfo.phone.replace(/\s/g, "")}`} className={link}>{brandInfo.phone}</a>
           <a href={`https://${brandInfo.website}`} target="_blank" rel="noopener noreferrer" className={link}>{brandInfo.website}</a>
         </div>
       </div>
-      <p className="mx-auto mt-12 max-w-6xl text-sm leading-relaxed">
+      <p className="mx-auto mt-12 max-w-6xl border-t border-milk/20 pt-6 text-sm leading-relaxed">
         © {new Date().getFullYear()} Bubble Bites, a brand by {brandInfo.parentCompany}. Made in India. FSSAI Lic. No. {brandInfo.fssai}
       </p>
     </footer>

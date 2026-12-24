@@ -47,23 +47,23 @@ export default function Hero() {
   }, [playing]);
 
   return (
-    <section ref={section} id="home" className="relative overflow-hidden transition-colors duration-500" style={{ backgroundColor: p.world }}>
-      <span className="bubble bob max-lg:hidden left-[4%] top-[22%] size-12" aria-hidden />
-      <span className="bubble bob max-lg:hidden left-[46%] top-[15%] size-20 [animation-delay:-2s]" aria-hidden />
-      <span className="bubble bob max-lg:hidden right-[5%] top-[26%] size-9 [animation-delay:-3s]" aria-hidden />
-      <span className="bubble bob max-lg:hidden bottom-[16%] left-[40%] size-7 [animation-delay:-1s]" aria-hidden />
+    <section ref={section} id="home" className="section-hero relative overflow-hidden transition-colors duration-500" style={{ backgroundColor: p.world }}>
+      <span className="bubble bob max-xl:hidden left-[4%] top-[22%] size-12" aria-hidden />
+      <span className="bubble bob max-xl:hidden left-[46%] top-[15%] size-20 [animation-delay:-2s]" aria-hidden />
+      <span className="bubble bob max-xl:hidden right-[5%] top-[26%] size-9 [animation-delay:-3s]" aria-hidden />
+      <span className="bubble bob max-xl:hidden bottom-[16%] left-[40%] size-7 [animation-delay:-1s]" aria-hidden />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-x-8 gap-y-10 px-5 pb-28 pt-32 lg:min-h-[52rem] lg:grid-cols-[1.1fr_1fr] lg:pb-36">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-x-8 gap-y-12 lg:min-h-[44rem] lg:grid-cols-[1.1fr_1fr]">
         <div>
           <h1 className="text-[clamp(2.9rem,8.2vw,5.6rem)] font-bold leading-[.95] tracking-[-.02em]">
-            <span className="block">All the chocolate.</span> <span className="block">None of the sugar.</span>
+            <span className="enter block">All the chocolate.</span> <span className="enter block [animation-delay:90ms]">None of the sugar.</span>
           </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed sm:text-xl">
+          <p className="enter mt-6 max-w-md text-lg [animation-delay:180ms] leading-relaxed sm:text-xl">
             Bubble Bites are little 13g dark chocolate bars, made for lunchboxes, park days and kids who always ask for one more.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a href="#contact" className="clay clay-sm clay-press clay-btn [--c:var(--sun)]">Build your box</a>
-            <a href="#flavors" className="clay clay-sm clay-press clay-btn">Meet the flavours</a>
+          <div className="enter mt-8 flex gap-3 sm:gap-4 [animation-delay:260ms]">
+            <a href="#contact" className="clay clay-sm clay-press clay-btn whitespace-nowrap max-sm:flex-1 max-sm:!px-3 max-sm:!text-base [--c:var(--sun)]">Build your box</a>
+            <a href="#flavors" className="clay clay-sm clay-press clay-btn whitespace-nowrap max-sm:flex-1 max-sm:!px-3 max-sm:!text-base">Meet the flavours</a>
           </div>
         </div>
 
@@ -129,7 +129,7 @@ export default function Hero() {
                   setPicked(true);
                   setChoice(false);
                 }}
-                className="clay clay-sm clay-press flex flex-col items-center gap-1 px-2 py-3 font-display text-sm font-semibold leading-tight sm:text-base"
+                className="clay clay-sm clay-press flex flex-col items-center gap-1 px-1 py-3 font-display text-[.8125rem] font-semibold leading-tight sm:text-base"
                 style={{ "--c": f.clay } as React.CSSProperties}
               >
                 <Image src={f.clayImage} alt="" width={400} height={400} sizes="80px" className="size-12 sm:size-14" />
@@ -150,7 +150,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-12 w-full sm:h-20" aria-hidden>
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-[var(--wave)] w-full" aria-hidden>
         <path fill="var(--sky-pale)" d="M0 90V46C120 4 250 4 370 40s240 44 370 8S980 0 1100 30s230 48 340 8v52Z" />
       </svg>
     </section>

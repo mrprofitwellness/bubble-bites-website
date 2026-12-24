@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { Product } from "@/data/products";
 import { useOrder } from "./useOrder";
 
@@ -9,22 +8,14 @@ export default function AddToBox({ product }: { product: Pick<Product, "id" | "n
   const n = counts[product.id];
 
   return (
-    <div className="mt-4 flex w-full flex-col items-center gap-1">
-      <button
-        type="button"
-        onClick={() => change(product.id, 1)}
-        aria-label={`Add ${product.name} to my box`}
-        className="clay clay-sm clay-press clay-btn w-full"
-      >
-        Add to my box
-      </button>
-      <p aria-live="polite" className="flex min-h-11 items-center">
+    <div className="mt-4 w-full">
+      <button type="button" onClick={() => change(product.id, 1)} aria-label={`Add ${product.name} to my box`} className="clay clay-sm clay-press clay-btn w-full">
+        {n > 0 ? "Add another" : "Add to my box"}
         {n > 0 && (
-          <Link href="/#contact" className="flex min-h-11 items-center font-bold underline underline-offset-4">
-            {n} in your box. See box
-          </Link>
+          <span key={n} className="jelly grid h-8 min-w-8 place-items-center rounded-full bg-sun px-2 text-base tabular-nums">{n}</span>
         )}
-      </p>
+      </button>
+      <p aria-live="polite" className="sr-only">{n > 0 && `${n} ${product.name} in your box`}</p>
     </div>
   );
 }
