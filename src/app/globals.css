@@ -1,63 +1,133 @@
 @import "tailwindcss";
 
 :root {
-  /* Core brand palette — derived from packaging */
-  --bb-teal: #1B7A6E;
-  --bb-teal-dark: #145C53;
-  --bb-gold: #D4A853;
-  --bb-gold-light: #F5E6C8;
-  --bb-brown: #4A2C1A;
-  --bb-brown-light: #6B4832;
-  --bb-cream: #FBF6EE;
-  --bb-white: #FFFFFF;
-  --bb-orange: #E8772D;
-  --bb-orange-dark: #C65D18;
+  /* Clay colours, sampled from the Bubble Bites logo */
+  --sky: #62c1e5;
+  --sky-soft: #bfe6f7;
+  --sky-pale: #e6f5fc;
+  --sun: #fcdd45;
+  --tang: #f59432;
+  --leaf: #a8ce4b;
+  --milk: #fffaf1;
+  --choc: #54301f;
+  --ink: #1b2f63;
+  --ink-soft: #3d4f7e;
 
-  /* Flavor-specific */
-  --fl-hazelnut: #1B7A6E;
-  --fl-hazelnut-bg: #E8F5F2;
-  --fl-dark: #2C1810;
-  --fl-dark-bg: #F0EBE6;
-  --fl-orange: #E8772D;
-  --fl-orange-bg: #FFF0E3;
+  /* Older names, still used by the /reel pages */
+  --bb-teal: #1b7a6e;
+  --bb-gold: #d4a853;
+  --bb-brown: #4a2c1a;
+  --bb-cream: #fbf6ee;
 }
 
 @theme inline {
-  --color-background: var(--bb-cream);
-  --color-foreground: var(--bb-brown);
-  --font-sans: var(--font-nunito);
-  --font-display: var(--font-fredoka);
-  --font-condensed: var(--font-barlow);
-  --font-serif: var(--font-playfair);
+  --color-sky-clay: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-pale: var(--sky-pale);
+  --color-sun: var(--sun);
+  --color-tang: var(--tang);
+  --color-leaf: var(--leaf);
+  --color-milk: var(--milk);
+  --color-choc: var(--choc);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), serif;
 }
 
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bb-cream);
-  color: var(--bb-brown);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body {
+    background: var(--sky-pale);
+    color: var(--ink);
+    font-family: var(--font-nunito), system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+    text-wrap: balance;
+  }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .on-dark :focus-visible { outline-color: var(--sun); }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+/* Clay: a soft lump lit from the top left. Set --c to its colour.
+   Highlight, shade and cast shadow are all mixed from that colour. */
+@layer components {
+  .clay {
+    --c: var(--milk);
+    --d: 1;
+    background-color: var(--c);
+    border-radius: 2.5rem;
+    box-shadow:
+      inset calc(8px * var(--d)) calc(8px * var(--d)) calc(14px * var(--d)) color-mix(in oklab, var(--c), white 65%),
+      inset calc(-8px * var(--d)) calc(-10px * var(--d)) calc(16px * var(--d)) color-mix(in oklab, var(--c), var(--ink) 20%),
+      0 calc(18px * var(--d)) calc(30px * var(--d)) calc(-10px * var(--d)) color-mix(in srgb, var(--ink) 34%, transparent);
+    transition: background-color .4s, box-shadow .2s, transform .35s cubic-bezier(.34, 1.7, .5, 1);
+  }
+  .clay-sm { --d: .5; border-radius: 1.5rem; }
+  .clay-dent {
+    --c: var(--milk);
+    background-color: color-mix(in oklab, var(--c), var(--ink) 5%);
+    border-radius: 1.75rem;
+    box-shadow:
+      inset 5px 6px 12px color-mix(in oklab, var(--c), var(--ink) 24%),
+      inset -5px -6px 10px color-mix(in oklab, var(--c), white 70%);
+  }
+  .clay-press { cursor: pointer; touch-action: manipulation; }
+  .clay-press:hover { transform: translateY(-3px); }
+  /* Squash like something soft, and sink into the page */
+  .clay-press:active, .clay-press[aria-pressed="true"] {
+    box-shadow:
+      inset 5px 7px 12px color-mix(in oklab, var(--c), var(--ink) 30%),
+      inset -4px -5px 9px color-mix(in oklab, var(--c), white 55%);
+  }
+  .clay-press:active { transform: scale(1.04, .92); }
+  .clay-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3.5rem; padding: .75rem 1.75rem; border-radius: 999px;
+    font-family: var(--font-fredoka), sans-serif; font-weight: 600; font-size: 1.125rem;
+    color: var(--ink);
+  }
+  .bubble {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 32% 28%, #fff 0 9%, transparent 11%),
+      radial-gradient(circle at 50% 50%, rgb(255 255 255 / .12) 45%, rgb(255 255 255 / .75) 100%);
+    box-shadow: 0 10px 18px -6px color-mix(in srgb, var(--ink) 22%, transparent);
+  }
 }
 
-/* ---- Animations ---- */
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+@keyframes bob { 50% { transform: translateY(-12px) rotate(var(--tilt, 0deg)); } }
+@keyframes jelly {
+  0% { transform: scale(.86, 1.1); }
+  45% { transform: scale(1.06, .95); }
+  70% { transform: scale(.98, 1.02); }
+  100% { transform: none; }
 }
-@keyframes scale-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
+@keyframes rise { from { top: 100%; } to { top: -7rem; } }
+@keyframes appear { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
+@keyframes hop {
+  0% { transform: scale(1.1, .84); }
+  40% { transform: translateY(-16%) scale(.95, 1.07); }
+  75% { transform: scale(1.07, .92); }
+  100% { transform: none; }
 }
+@keyframes pop {
+  0% { transform: translate(var(--fx), var(--fy)) scale(.2); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.hop { animation: hop .6s ease-out; transform-origin: bottom; }
+.pop { animation: pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+.rise { animation: rise 4s linear forwards; }
+.bob { animation: bob 5s ease-in-out infinite; }
+.jelly { animation: jelly .55s ease-out; }
 
-.anim-float { animation: float-y 4s ease-in-out infinite; }
-.anim-pulse { animation: scale-pulse 3s ease-in-out infinite; }
-
-/* Hide scrollbar */
-::-webkit-scrollbar { display: none; }
-html { scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bob, .jelly, .hop, .pop { animation: none; }
+  /* Bubble Pop: bubbles fade in and out in place instead of floating up */
+  .rise { animation-name: appear; top: var(--y); }
+  .clay, .clay-press:hover, .clay-press:active { transition: none; transform: none; }
+}

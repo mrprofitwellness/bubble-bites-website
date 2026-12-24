@@ -1,111 +1,86 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useOrder } from "@/components/order/useOrder";
 
 const links = [
-  { label: "Flavors", href: "#flavors" },
-  { label: "Why Us", href: "#benefits" },
-  { label: "Nutrition", href: "#nutrition" },
-  { label: "Story", href: "#story" },
+  { label: "Flavours", href: "/#flavors", match: "/flavours" },
+  { label: "Ingredients", href: "/ingredients", match: "/ingredients" },
+  { label: "For parents", href: "/parents", match: "/parents" },
+  { label: "Snack ideas", href: "/snack-ideas", match: "/snack-ideas" },
+  { label: "Games", href: "/games", match: "/games" },
+  { label: "Our story", href: "/our-story", match: "/our-story" },
 ];
 
 export default function Navbar() {
-  const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const path = usePathname();
+  const { total } = useOrder();
+  const box = total ? `My box (${total})` : "Build your box";
 
   useEffect(() => {
-    const fn = () => {
-      // Show solid bg after scrolling just 50px
-      setPastHero(window.scrollY > 50);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
     };
-    window.addEventListener("scroll", fn, { passive: true });
-    fn();
-    return () => window.removeEventListener("scroll", fn);
-  }, []);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        pastHero
-          ? "py-2 sm:py-2.5 bg-[var(--bb-cream)] shadow-[0_1px_12px_rgba(74,44,26,0.08)]"
-          : "py-3 sm:py-5 bg-transparent"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-5 flex items-center justify-between">
-        <a href="#home">
-          <Image
-            src="/images/logos/logo-inside.png"
-            alt="Bubble Bites"
-            width={200}
-            height={120}
-            className={`h-auto transition-all duration-300 ${pastHero ? "w-20 sm:w-24" : "w-28 sm:w-36"}`}
-            priority
-          />
-        </a>
+    <header className="fixed inset-x-0 top-3 z-50 px-4 sm:top-5">
+      <nav aria-label="Main" className="clay clay-sm mx-auto max-w-6xl py-2 pl-3 pr-2 sm:pl-5">
+        <div className="flex items-center justify-between gap-2">
+          <Link href="/" onClick={() => setOpen(false)} className="flex min-h-12 items-center">
+            {/* Taller than the bar on purpose: the negative margin stops it stretching the bar.
+                Keep it free of rotation and CSS filters, which blur it on standard-resolution screens. */}
+            <Image src="/images/logos/logo-header.svg" alt="Bubble Bites home" width={676} height={364} className="-my-6 h-auto w-28 sm:w-44 lg:w-[12.5rem]" priority />
+          </Link>
 
-        <div className="hidden md:flex items-center gap-1 lg:gap-2">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className={`px-3 lg:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wide transition-all duration-300 ${
-                pastHero
-                  ? "text-[var(--bb-brown)]/60 hover:text-[var(--bb-brown)] hover:bg-[var(--bb-brown)]/5"
-                  : "text-white/60 hover:text-white hover:bg-white/10"
-              }`}
+          <div className="hidden items-center lg:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={path.startsWith(l.match) ? "page" : undefined}
+                className="flex min-h-12 items-center rounded-full px-3 font-display font-medium transition-colors hover:bg-sky-soft xl:px-4 aria-[current=page]:bg-sky-soft"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1">
+            <Link href="/#contact" onClick={() => setOpen(false)} className="clay clay-sm clay-press clay-btn whitespace-nowrap !min-h-12 !px-4 !text-base [--c:var(--sun)]">
+              {box}
+            </Link>
+            <button
+              ref={toggle}
+              type="button"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="flex min-h-12 min-w-16 items-center justify-center rounded-full px-2 font-display font-semibold lg:hidden"
             >
-              {l.label}
-            </a>
-          ))}
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
 
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 rounded-lg transition-colors"
-          aria-label="Menu"
-        >
-          <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 ${
-            pastHero ? "bg-[var(--bb-brown)]" : "bg-white"
-          } ${open ? "rotate-45 translate-y-[4px]" : ""}`} />
-          <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 ${
-            pastHero ? "bg-[var(--bb-brown)]" : "bg-white"
-          } ${open ? "-rotate-45 -translate-y-[4px]" : ""}`} />
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className={`md:hidden overflow-hidden border-t ${
-              pastHero
-                ? "bg-[var(--bb-cream)] border-[var(--bb-brown)]/5"
-                : "bg-[var(--bb-brown)]/90 backdrop-blur-xl border-white/10"
-            }`}
-          >
-            <div className="px-4 py-3 flex flex-col gap-0.5">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className={`text-base font-bold py-3 px-3 rounded-xl transition-colors ${
-                    pastHero
-                      ? "text-[var(--bb-brown)] hover:bg-[var(--bb-brown)]/5"
-                      : "text-white/80 hover:bg-white/10"
-                  }`}
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+        <div id="mobile-menu" hidden={!open} className="pb-3 pr-3 lg:hidden">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center font-display text-xl font-medium">
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </header>
   );
 }

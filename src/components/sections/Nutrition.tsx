@@ -1,133 +1,65 @@
-"use client";
+import { ingredients, nutrition, products, type Product } from "@/data/products";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
-import { products } from "@/data/products";
-
-export default function Nutrition() {
-  const [sel, setSel] = useState(0);
-  const p = products[sel];
+/** `only` limits the flavouring note to one bar, for the flavour pages */
+export default function Nutrition({ only }: { only?: Product["id"] }) {
+  const flavoured = products.filter((p) => p.flavouring && (!only || p.id === only));
 
   return (
-    <section id="nutrition" className="py-14 sm:py-20 md:py-28 bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-5">
-        <div className="text-center mb-8 sm:mb-14">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--bb-teal)] mb-2 sm:mb-3">Nutrition</p>
-          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-[var(--bb-brown)]">
-            What&apos;s inside every bar
-          </h2>
+    <section id="nutrition" className="on-dark relative bg-choc px-5 pb-16 pt-28 text-milk sm:pb-20 sm:pt-40">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute inset-x-0 -top-px h-12 w-full sm:h-20" aria-hidden>
+        <path fill="var(--sky-pale)" d="M0 0V44C120 86 250 86 370 50S610 6 740 42 980 90 1100 60 1330 12 1440 52V0Z" />
+      </svg>
+
+      {/* Melted chocolate dripping onto whatever comes next */}
+      <svg viewBox="0 0 1440 150" preserveAspectRatio="none" className="absolute inset-x-0 top-[calc(100%-1px)] h-16 w-full sm:h-32" aria-hidden>
+        <path
+          fill="var(--choc)"
+          d="M0 0H1440V52C1400 52 1396 104 1356 104S1310 40 1262 40 1212 128 1166 128 1120 58 1070 58 1018 88 978 88 930 34 876 34 826 142 776 142 728 62 682 62 634 98 590 98 544 38 494 38 446 118 400 118 354 54 306 54 258 92 214 92 168 30 120 30 74 110 36 110 0 70 0 70Z"
+        />
+      </svg>
+
+      <div className="relative mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[1fr_1.35fr]">
+        <div>
+          <h2 className="text-4xl font-bold leading-[1.05] sm:text-6xl">The whole label, nothing hidden</h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed">
+            All three flavours share the same recipe and the same numbers. Only the flavouring changes.
+          </p>
+
+          <h3 className="mt-10 text-2xl font-bold text-sun">Ingredients</h3>
+          <p className="mt-3 max-w-md text-lg leading-relaxed">{ingredients}.</p>
+          <ul className="mt-4 max-w-md space-y-1 text-lg">
+            {flavoured.map((p) => (
+              <li key={p.id}>{p.name} bar also contains: {p.flavouring}.</li>
+            ))}
+          </ul>
+
+          <h3 className="mt-10 text-2xl font-bold text-sun">Storage</h3>
+          <p className="mt-3 max-w-md text-lg leading-relaxed">Keep cool, dry and out of direct sunlight. The fridge is even better.</p>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={p.id}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="grid lg:grid-cols-5 gap-4 sm:gap-6">
-              {/* Left — Product visual + selector */}
-              <div className="lg:col-span-2">
-                <div
-                  className="rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col items-center h-full transition-colors duration-500"
-                  style={{ backgroundColor: p.bg }}
-                >
-                  <div className="flex-1 flex items-center justify-center py-2 sm:py-4">
-                    {p.packagingInner && (
-                      <Image
-                        src={p.packagingInner}
-                        alt={p.name}
-                        width={730}
-                        height={1000}
-                        className="w-[100px] sm:w-[130px] lg:w-[160px] h-auto drop-shadow-2xl"
-                      />
-                    )}
-                  </div>
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-1">{p.name}</h3>
-                  <p className="text-[10px] sm:text-xs text-white/50 mb-4 sm:mb-6">{p.category} · {p.weight}</p>
-                  <div className="flex gap-1.5 sm:gap-2 w-full">
-                    {products.map((prod, i) => (
-                      <button
-                        key={prod.id}
-                        onClick={() => setSel(i)}
-                        className={`flex-1 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold transition-all truncate ${
-                          sel === i
-                            ? "bg-white text-[var(--bb-brown)] shadow-md"
-                            : "bg-white/15 text-white/60 hover:bg-white/25"
-                        }`}
-                      >
-                        {prod.flavor}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right — Nutrition data */}
-              <div className="lg:col-span-3 flex flex-col gap-3 sm:gap-5">
-                {/* Key highlights */}
-                <div className="grid grid-cols-3 gap-2 sm:gap-4">
-                  {[
-                    { value: "84.8", unit: "kcal", label: "Energy" },
-                    { value: "0", unit: "g", label: "Sugar" },
-                    { value: "0.57", unit: "g", label: "Protein" },
-                  ].map((stat) => (
-                    <div key={stat.label} className="bg-gray-50 rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center">
-                      <div className="flex items-baseline justify-center gap-0.5">
-                        <span className="font-display text-lg sm:text-2xl md:text-3xl font-bold text-[var(--bb-brown)]">{stat.value}</span>
-                        <span className="text-[10px] sm:text-sm font-bold text-[var(--bb-brown)]/30">{stat.unit}</span>
-                      </div>
-                      <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--bb-brown)]/30 mt-0.5 sm:mt-1">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Full table */}
-                <div className="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6 flex-1">
-                  <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--bb-brown)]/25 mb-3 sm:mb-4">
-                    Nutrition Facts · Per 15g serving
-                  </p>
-                  {p.nutrition.map((row, i) => (
-                    <div
-                      key={row.nutrient}
-                      className={`flex items-center justify-between py-2.5 sm:py-3 ${
-                        i < p.nutrition.length - 1 ? "border-b border-gray-100" : ""
-                      }`}
-                    >
-                      <span className="text-xs sm:text-sm font-semibold text-[var(--bb-brown)]">{row.nutrient}</span>
-                      <div className="flex items-center gap-3 sm:gap-6">
-                        <span className="text-[10px] sm:text-xs text-[var(--bb-brown)]/30 hidden sm:block">{row.per100g}/100g</span>
-                        <span className="text-xs sm:text-sm font-bold text-[var(--bb-teal)] min-w-[50px] sm:min-w-[70px] text-right">{row.perServing}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Ingredients */}
-                <div className="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6">
-                  <div className="flex items-center justify-between mb-2 sm:mb-3">
-                    <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--bb-brown)]/25">Ingredients</p>
-                    <span className="text-[9px] sm:text-[10px] font-bold text-[var(--bb-teal)] bg-[var(--bb-teal)]/5 px-2 py-0.5 rounded-full">
-                      Sugar Free
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {p.ingredients.map((ing) => (
-                      <span
-                        key={ing}
-                        className="text-[10px] sm:text-xs text-[var(--bb-brown)]/50 bg-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg border border-gray-100"
-                      >
-                        {ing}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+        <div className="clay p-4 text-ink sm:p-7">
+          <table className="w-full text-left text-[.95rem] tabular-nums sm:text-lg">
+            <caption className="px-3 pb-4 text-left font-display text-2xl font-bold">Nutrition facts</caption>
+            <thead>
+              <tr className="align-bottom text-sm text-ink-soft sm:text-base">
+                <th scope="col" className="px-3 pb-2 font-bold">Nutrient</th>
+                <th scope="col" className="px-2 pb-2 text-right font-bold">Per 15g serving</th>
+                <th scope="col" className="hidden px-2 pb-2 text-right font-bold sm:table-cell">Per 100g</th>
+                <th scope="col" className="px-3 pb-2 text-right font-bold">% RDA</th>
+              </tr>
+            </thead>
+            <tbody>
+              {nutrition.map((r) => (
+                <tr key={r.nutrient} className={r.nutrient.includes("sugar") ? "bg-sun" : "odd:bg-sky-pale"}>
+                  <th scope="row" className="rounded-l-2xl px-3 py-2.5 font-bold">{r.nutrient}</th>
+                  <td className="px-2 py-2.5 text-right">{r.perServing}</td>
+                  <td className="hidden px-2 py-2.5 text-right sm:table-cell">{r.per100g}</td>
+                  <td className="rounded-r-2xl px-3 py-2.5 text-right">{r.rda}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Fredoka, Barlow_Condensed, Playfair_Display } from "next/font/google";
+import { Nunito, Fredoka, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -14,24 +14,18 @@ const fredoka = Fredoka({
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
-
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false, // only used by /reel
 });
 
 const siteUrl = "https://bubblebiteskids.com";
 
 export const viewport: Viewport = {
-  themeColor: "#1B7A6E",
+  themeColor: "#BFE6F7",
   width: "device-width",
   initialScale: 1,
 };
@@ -43,13 +37,12 @@ export const metadata: Metadata = {
     template: "%s | Bubble Bites",
   },
   description:
-    "Bubble Bites makes sugar-free, brain-boosting protein chocolate bars kids actually love. Packed with Shankhpushpi & Brahmi. Available in Hazelnut, Dark Chocolate, and Orange flavors. A brand by Mr. Pro-Fit Wellness.",
+    "Sugar-free 13g chocolate bars for kids, sweetened with maltitol and made with Shankhpushpi & Brahmi. In Orange, Hazelnut and Dark Chocolate. Made in India by Mr. Pro-Fit Wellness.",
   keywords: [
     "Bubble Bites",
     "protein bar for kids",
     "sugar free chocolate bar",
     "kids protein snack",
-    "brain boosting snack",
     "healthy chocolate bar",
     "Shankhpushpi chocolate",
     "Brahmi protein bar",
@@ -64,7 +57,6 @@ export const metadata: Metadata = {
     "Ayurvedic chocolate bar",
     "sugar free protein bar",
     "lunchbox snack",
-    "FSSAI certified snack",
   ],
   authors: [{ name: "Mr. Pro-Fit Wellness", url: "https://www.mrprofitwellness.com" }],
   creator: "Mr. Pro-Fit Wellness",
@@ -87,13 +79,13 @@ export const metadata: Metadata = {
     siteName: "Bubble Bites",
     title: "Bubble Bites — Sugar-Free Protein Chocolate Bars for Kids",
     description:
-      "Sugar-free, brain-boosting protein chocolate bars kids actually love. Available in Hazelnut, Dark Chocolate, and Orange. Made in India.",
+      "Sugar-free 13g chocolate bars for kids in Orange, Hazelnut and Dark Chocolate. Made in India.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Bubble Bites — Snack Smart. Play Hard.",
+        alt: "The Bubble Bites logo with the chocolate bar mascot and an Orange bar",
       },
     ],
   },
@@ -101,7 +93,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Bubble Bites — Sugar-Free Protein Chocolate Bars for Kids",
     description:
-      "Sugar-free, brain-boosting protein chocolate bars kids love. Hazelnut, Dark Chocolate & Orange. Made in India.",
+      "Sugar-free 13g chocolate bars for kids in Orange, Hazelnut and Dark Chocolate. Made in India.",
     images: ["/og-image.png"],
   },
   alternates: {
@@ -127,7 +119,7 @@ const jsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/images/logos/bubble-bites-logo.png`,
   description:
-    "Sugar-free, brain-boosting protein chocolate bars for kids. Made in India by Mr. Pro-Fit Wellness.",
+    "Sugar-free chocolate bars for kids. Made in India by Mr. Pro-Fit Wellness.",
   brand: {
     "@type": "Brand",
     name: "Bubble Bites",
@@ -208,7 +200,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-IN" data-scroll-behavior="smooth">
       <head>
         <script
           type="application/ld+json"
@@ -219,7 +211,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
         />
       </head>
-      <body className={`${nunito.variable} ${fredoka.variable} ${barlowCondensed.variable} ${playfair.variable} antialiased`}>
+      <body className={`${nunito.variable} ${fredoka.variable} ${playfair.variable} antialiased`}>
         {children}
       </body>
     </html>

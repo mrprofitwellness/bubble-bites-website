@@ -1,12 +1,7 @@
 import type { MetadataRoute } from "next";
+import { products } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://bubblebiteskids.com",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+  const pages = ["", ...products.map((p) => `/flavours/${p.id}`), "/ingredients", "/parents", "/snack-ideas", "/games", "/our-story"];
+  return pages.map((p) => ({ url: `https://bubblebiteskids.com${p}`, lastModified: new Date(), priority: p === "" ? 1 : 0.7 }));
 }
