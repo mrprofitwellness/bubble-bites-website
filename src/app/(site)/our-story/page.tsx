@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import CTA from "@/components/sections/CTA";
+import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
-import { products } from "@/data/products";
+import { brandInfo, products } from "@/data/products";
+import { breadcrumb, seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our story",
-  description: "Why we made a sugar-free chocolate bar for kids, and what we promise to parents. Bubble Bites is made in India by Mr. Pro-Fit Wellness.",
-  alternates: { canonical: "/our-story" },
-};
+export const metadata = seo({
+  title: "Our Story: Bubble Bites by Mr. Pro-Fit Wellness",
+  description: "Bubble Bites is the kids' chocolate brand from Mr. Pro-Fit Wellness, made in India. Why we made a sugar-free bar, and what we promise parents.",
+  path: "/our-story",
+});
 
 const promises = [
   { title: "We print what's true", text: "The full label is on this website, including the numbers that don't flatter us.", clay: "var(--sky)" },
@@ -19,6 +20,7 @@ const promises = [
 export default function OurStoryPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Our story", "/our-story")} />
       <PageHero title="It started with one more please" intro="Every parent knows the question. Every parent knows the pause before the answer." image="/images/clay/mascot.webp" world="#F8DDB9" />
 
       <section className="section">
@@ -48,9 +50,15 @@ export default function OurStoryPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 max-w-3xl text-xl leading-relaxed">
-            Bubble Bites is a brand by <span className="whitespace-nowrap">Mr. Pro-Fit Wellness</span>. Every bar is made in India.
+        </div>
+      </section>
+      <section className="section">
+        <div className="clay panel mx-auto max-w-6xl [--c:var(--sun)]" data-reveal>
+          <h2 className="title-sm">Made by Mr. Pro-Fit Wellness</h2>
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed">
+            Bubble Bites is the children&apos;s chocolate brand of Mr. Pro-Fit Wellness, an Indian health and fitness nutrition company. Every bar is made in India, and your calls and emails go straight to the same team.
           </p>
+          <a href={brandInfo.parentUrl} target="_blank" rel="noopener" className="clay clay-sm clay-press clay-btn mt-6">Visit Mr. Pro-Fit Wellness</a>
         </div>
       </section>
       <CTA />

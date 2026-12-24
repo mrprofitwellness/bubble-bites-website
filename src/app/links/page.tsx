@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { brandInfo, products } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Links",
+  title: "Links | Bubble Bites",
   description: "All Bubble Bites links in one place. Flavours, nutrition and contact.",
   alternates: { canonical: "https://bubblebiteskids.com/links" },
 };

@@ -59,7 +59,7 @@ export default function Hero() {
             <span className="enter block">All the chocolate.</span> <span className="enter block [animation-delay:90ms]">None of the sugar.</span>
           </h1>
           <p className="enter mt-6 max-w-md text-lg [animation-delay:180ms] leading-relaxed sm:text-xl">
-            Bubble Bites are little 13g dark chocolate bars, made for lunchboxes, park days and kids who always ask for one more.
+            Bubble Bites are little 13g sugar-free chocolate bars for kids, made for lunchboxes, park days and anyone who always asks for one more.
           </p>
           <div className="enter mt-8 flex gap-3 sm:gap-4 [animation-delay:260ms]">
             <a href="#contact" className="clay clay-sm clay-press clay-btn whitespace-nowrap max-sm:flex-1 max-sm:!px-3 max-sm:!text-base [--c:var(--sun)]">Build your box</a>

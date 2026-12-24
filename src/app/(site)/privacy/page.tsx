@@ -1,0 +1,44 @@
+import JsonLd from "@/components/ui/JsonLd";
+import PageHero from "@/components/ui/PageHero";
+import { brandInfo } from "@/data/products";
+import { breadcrumb, seo } from "@/lib/seo";
+
+export const metadata = seo({
+  title: "Privacy | Bubble Bites",
+  description: "What this website stores, what it doesn't, and what happens when you email or call Bubble Bites.",
+  path: "/privacy",
+});
+
+const parts = [
+  { title: "What stays on your device", text: "The bars in your box and your best game scores are saved in your own browser, so they are still there next time. They are not sent to us. Clearing your browser data for this site removes them." },
+  { title: "What we don't use", text: "There are no accounts, adverts, tracking cookies or analytics on this website. The games don't ask for a name, age or any other detail." },
+  { title: "When you email or call us", text: "Your order goes through your own email app or phone, so we receive what you choose to tell us, such as your name, city and PIN code." },
+  { title: "Hosting", text: "The website runs on Vercel. Like any web host, it handles technical details such as your IP address in order to show you the page and keep the site secure." },
+];
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <JsonLd data={breadcrumb("Privacy", "/privacy")} />
+      <PageHero title="Your privacy, kept simple" intro="We sell chocolate, not data. Here is what this website stores and what it doesn't." image="/images/clay/mascot-point.webp" world="#BFE6F7" />
+      <div className="section">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-2xl space-y-10">
+            {parts.map((p) => (
+              <section key={p.title}>
+                <h2 className="title-sm">{p.title}</h2>
+                <p className="mt-3 text-lg leading-relaxed">{p.text}</p>
+              </section>
+            ))}
+            <section>
+              <h2 className="title-sm">Ask us</h2>
+              <p className="mt-3 text-lg leading-relaxed">
+                To ask what we hold about you, or to have it deleted, write to <a href={`mailto:${brandInfo.email}`} className="font-bold underline underline-offset-4">{brandInfo.email}</a>.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
 import GameRoom from "@/components/games/GameRoom";
+import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
+import { breadcrumb, seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Games",
-  description: "Four free games for kids from Bubble Bites: Bubble Pop, Snack Match, Choco Catch and Count to 10. No sign-up and nothing to download.",
-  alternates: { canonical: "/games" },
-};
+export const metadata = seo({
+  title: "Free Online Games for Kids, No Sign-Up | Bubble Bites",
+  description: "Play four free games for kids: Bubble Pop, Snack Match, Choco Catch and Count to 10. No sign-up, no adverts and nothing to download.",
+  path: "/games",
+});
 
 export default function GamesPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Games", "/games")} />
       <PageHero title="Playtime!" intro="Four quick games for snack breaks, car rides and waiting for dinner. Pick one and go." image="/images/clay/mascot.webp" world="#C9EEDF" />
       <div className="section !pb-[var(--gap)] max-sm:!px-4">
         <GameRoom />

@@ -4,19 +4,28 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToBox from "@/components/order/AddToBox";
 import Nutrition from "@/components/sections/Nutrition";
+import JsonLd from "@/components/ui/JsonLd";
 import { flavourNotes } from "@/data/content";
-import { products } from "@/data/products";
+import { products, type Product } from "@/data/products";
+import { breadcrumb, seo, siteUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ slug: p.id }));
 
+/** "Sugar-Free Orange Chocolate Bar" */
+const barName = (p: Product) => `Sugar-Free ${p.name.replace(" Chocolate", "")} Chocolate Bar`;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = products.find((x) => x.id === slug);
   if (!p) return {};
-  return { title: `${p.name} bar`, description: `${p.tagline}. ${p.description} Sugar-free, ${p.weight}.`, alternates: { canonical: `/flavours/${p.id}` } };
+  return seo({
+    title: `${barName(p)} for Kids, ${p.weight} | Bubble Bites`,
+    description: `${p.tagline}. The ${p.name} Bubble Bites bar is a ${p.weight} dark chocolate bar for kids with 0g sugar. See how it tastes, the ingredients and the full label.`,
+    path: `/flavours/${p.id}`,
+  });
 }
 
 export default async function FlavourPage({ params }: Props) {
@@ -26,8 +35,24 @@ export default async function FlavourPage({ params }: Props) {
   const notes = flavourNotes[p.id];
   const clay = { "--c": p.clay } as React.CSSProperties;
 
+  // When prices are public, add `offers` here so Google can show the price in results
+  const product = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `Bubble Bites ${barName(p)}`,
+    description: p.description,
+    image: siteUrl + p.packagingInner,
+    url: `${siteUrl}/flavours/${p.id}`,
+    category: "Chocolate Bars",
+    weight: { "@type": "QuantitativeValue", value: 13, unitCode: "GRM" },
+    brand: { "@type": "Brand", name: "Bubble Bites" },
+    manufacturer: { "@id": "https://mrprofitwellness.com/#organization" },
+  };
+
   return (
     <>
+      <JsonLd data={breadcrumb(`${p.name} bar`, `/flavours/${p.id}`)} />
+      <JsonLd data={product} />
       <section className="section-hero relative overflow-hidden" style={{ backgroundColor: p.world }}>
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <div className="relative mx-auto w-full max-w-md pb-6">
@@ -37,8 +62,11 @@ export default async function FlavourPage({ params }: Props) {
             <Image src={p.clayImage} alt="" width={400} height={400} sizes="100px" className="bob absolute left-[1%] top-[42%] h-auto w-[19%] [animation-delay:-2s]" />
           </div>
           <div className="enter">
-            <h1 className="text-[clamp(2.9rem,7vw,5.2rem)] font-bold leading-[.95] tracking-[-.02em]">{p.name}</h1>
-            <p className="mt-3 font-display text-2xl font-medium">{p.tagline}</p>
+            <h1 className="text-[clamp(2.9rem,7vw,5.2rem)] font-bold leading-[.95] tracking-[-.02em]">
+              {p.name}
+              <span className="mt-3 block font-display text-2xl font-semibold leading-tight tracking-normal">Sugar-free dark chocolate bar for kids</span>
+            </h1>
+            <p className="mt-1 font-display text-xl font-medium">{p.tagline}</p>
             <p className="mt-5 max-w-lg text-lg leading-relaxed sm:text-xl">{notes.story}</p>
             <ul className="mt-6 flex flex-wrap gap-3 font-display font-semibold">
               {[`${p.weight} bar`, "0g sugar", "With Shankhpushpi and Brahmi"].map((t) => (

@@ -6,7 +6,7 @@ const link = "flex min-h-11 items-center underline-offset-4 hover:underline";
 
 const columns = [
   { title: "Bars", links: [...products.map((p) => ({ label: p.name, href: `/flavours/${p.id}` })), { label: "Build your box", href: "/#contact" }] },
-  { title: "Good to know", links: [{ label: "Ingredients", href: "/ingredients" }, { label: "Nutrition facts", href: "/#nutrition" }, { label: "For parents", href: "/parents" }, { label: "Snack ideas", href: "/snack-ideas" }, { label: "Games", href: "/games" }, { label: "Our story", href: "/our-story" }] },
+  { title: "Good to know", links: [{ label: "Ingredients", href: "/ingredients" }, { label: "Nutrition facts", href: "/#nutrition" }, { label: "For parents", href: "/parents" }, { label: "Sugar-free guide", href: "/sugar-free-chocolate-for-kids" }, { label: "Snack ideas", href: "/snack-ideas" }, { label: "Games", href: "/games" }, { label: "Our story", href: "/our-story" }, { label: "Privacy", href: "/privacy" }] },
 ];
 
 export default function Footer() {
@@ -29,7 +29,7 @@ export default function Footer() {
           <h2 className="font-display mb-1.5 text-xl font-bold leading-none text-sun">Say hello</h2>
           <a href={`mailto:${brandInfo.email}`} className={link}>{brandInfo.email}</a>
           <a href={`tel:${brandInfo.phone.replace(/\s/g, "")}`} className={link}>{brandInfo.phone}</a>
-          <a href={`https://${brandInfo.website}`} target="_blank" rel="noopener noreferrer" className={link}>{brandInfo.website}</a>
+          <a href={brandInfo.parentUrl} target="_blank" rel="noopener" className={link}>{brandInfo.parentCompany}</a>
         </div>
       </div>
       <p className="mx-auto mt-12 max-w-6xl border-t border-milk/20 pt-6 text-sm leading-relaxed">

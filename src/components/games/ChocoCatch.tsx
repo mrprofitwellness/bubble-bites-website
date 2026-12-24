@@ -102,12 +102,7 @@ export default function ChocoCatch() {
     target.current = Math.min(0.92, Math.max(0.08, (e.clientX - box.left) / box.width));
   }
 
-  const hold = (way: number) => ({
-    onPointerDown: () => { push.current = way; },
-    onPointerUp: () => { push.current = 0; },
-    onPointerLeave: () => { push.current = 0; },
-    onPointerCancel: () => { push.current = 0; },
-  });
+  const steer = (way: number) => { push.current = way; };
 
   return (
     <div>
@@ -121,9 +116,19 @@ export default function ChocoCatch() {
         {phase === "done" && <Cover image="/images/clay/sugar.webp" title={`${view.score} caught!`} text={view.score > 0 && view.score >= best ? "That's your best so far." : `Sugar got you this time. Your best is ${best}.`} button="Play again" onStart={start} />}
       </div>
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <button type="button" {...hold(-1)} className="clay clay-sm clay-press clay-btn select-none [--c:var(--sky)] [-webkit-touch-callout:none]">Left</button>
-        <button type="button" {...hold(1)} className="clay clay-sm clay-press clay-btn select-none [--c:var(--sky)] [-webkit-touch-callout:none]">Right</button>
+        <HoldButton way={-1} onHold={steer}>Left</HoldButton>
+        <HoldButton way={1} onHold={steer}>Right</HoldButton>
       </div>
     </div>
+  );
+}
+
+/** Steers while it is held down */
+function HoldButton({ way, onHold, children }: { way: number; onHold: (way: number) => void; children: string }) {
+  const stop = () => onHold(0);
+  return (
+    <button type="button" onPointerDown={() => onHold(way)} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop} className="clay clay-sm clay-press clay-btn select-none [--c:var(--sky)] [-webkit-touch-callout:none]">
+      {children}
+    </button>
   );
 }

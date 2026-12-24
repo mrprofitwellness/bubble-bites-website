@@ -78,7 +78,8 @@ export const brandInfo = {
   description:
     "Sugar-free dark chocolate bars for kids, made in India with Shankhpushpi and Brahmi.",
   parentCompany: "Mr. Pro-Fit Wellness",
-  website: "www.mrprofitwellness.com",
+  // No "www": that address has no valid security certificate, so browsers block it
+  parentUrl: "https://mrprofitwellness.com",
   email: "info@mrprofitwellness.com",
   phone: "+91 92271 81401",
   /** Digits only with country code, e.g. "919227181401". Leave empty to hide the WhatsApp button. */

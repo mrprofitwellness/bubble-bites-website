@@ -1,19 +1,21 @@
 import { Fragment } from "react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import CTA from "@/components/sections/CTA";
+import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
 import { ideas } from "@/data/content";
+import { breadcrumb, seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Snack ideas",
-  description: "Quick things to make with a Bubble Bites bar: a choco-crumble shake, banana boats, an orange sunrise bowl and a no-melt lunchbox.",
-  alternates: { canonical: "/snack-ideas" },
-};
+export const metadata = seo({
+  title: "4 Easy Chocolate Snack Ideas for Kids | Bubble Bites",
+  description: "Quick chocolate snacks kids can help make in 5 minutes or less: a choco-crumble shake, banana boats, an orange sunrise bowl and a no-melt lunchbox.",
+  path: "/snack-ideas",
+});
 
 export default function SnackIdeasPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Snack ideas", "/snack-ideas")} />
       <PageHero title="Small bar, big ideas" intro="Four things to make with one bar. Kids can do most of it. Grown-ups handle the blender and the knife." image="/images/clay/shake.webp" world="#FFE98A" />
       <section className="section">
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2" data-reveal-each>

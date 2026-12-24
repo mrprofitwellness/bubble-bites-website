@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { products } from "@/data/products";
+import { brandInfo, products } from "@/data/products";
 
 export default function BrandStory() {
   return (
@@ -26,7 +26,7 @@ export default function BrandStory() {
           <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed sm:text-xl">
             <p>Kids love snacks. But most are either full of sugar or taste like cardboard.</p>
             <p>So we took dark chocolate, left out the sugar, and added Shankhpushpi and Brahmi, two herbs Indian families already know.</p>
-            <p>Bubble Bites is made in India by <span className="whitespace-nowrap">Mr. Pro-Fit Wellness</span>.</p>
+            <p>Bubble Bites is made in India by <a href={brandInfo.parentUrl} target="_blank" rel="noopener" className="whitespace-nowrap font-bold underline underline-offset-4">Mr. Pro-Fit Wellness</a>.</p>
             <Link href="/our-story" className="clay clay-sm clay-press clay-btn mt-3 [--c:var(--sun)]">Read our story</Link>
           </div>
         </div>

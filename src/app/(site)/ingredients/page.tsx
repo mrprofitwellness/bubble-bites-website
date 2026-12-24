@@ -1,19 +1,21 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Nutrition from "@/components/sections/Nutrition";
+import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
 import { ingredientGroups, sources } from "@/data/content";
+import { breadcrumb, seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Ingredients",
-  description: "What goes into a Bubble Bites bar and why: cocoa, maltitol, Shankhpushpi, Brahmi and more, in plain words.",
-  alternates: { canonical: "/ingredients" },
-};
+export const metadata = seo({
+  title: "Bubble Bites Ingredients & Nutrition, Fully Explained",
+  description: "Every ingredient in a Bubble Bites sugar-free chocolate bar, in plain words: cocoa, maltitol, Shankhpushpi and Brahmi, plus the full nutrition table.",
+  path: "/ingredients",
+});
 
 export default function IngredientsPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Ingredients", "/ingredients")} />
       <PageHero title="What goes into a bar, and why" intro="A 13g bar doesn't have room for much. Here is what we put in it, in words you don't need a chemistry degree for." image="/images/clay/shankhpushpi.webp" world="#DDEFB8" />
 
       <section className="section">
