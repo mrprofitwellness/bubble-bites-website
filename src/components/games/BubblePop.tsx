@@ -79,7 +79,7 @@ export default function BubblePop() {
   return (
     <div>
       <Scores items={[["Score", score], ["Time", left], ["Best", best || "–"]]} />
-      <div className="clay-dent relative h-[24rem] sm:h-[28rem] overflow-hidden [--c:var(--sky-soft)] [touch-action:manipulation]">
+      <div className="well relative h-[24rem] sm:h-[28rem] overflow-hidden [--c:var(--sky-soft)] [touch-action:manipulation]">
         {bubbles.map((b) => (
           <button
             key={b.id}
@@ -91,12 +91,12 @@ export default function BubblePop() {
             className="rise absolute grid cursor-pointer place-items-center rounded-full"
             style={{ width: b.size, height: b.size, left: `calc(${b.x} * (100% - ${b.size}px))`, "--y": `${b.y * 70 + 5}%`, animationDuration: `${b.time}s` } as React.CSSProperties}
           >
-            <Image src={`/images/clay/${b.image}.webp`} alt="" width={400} height={400} sizes="80px" draggable={false} className="h-[58%] w-auto" />
+            <Image src={`/images/real/${b.image}.webp`} alt="" width={400} height={400} sizes="80px" draggable={false} className="h-[58%] w-auto" />
             <span className="bubble inset-0" />
           </button>
         ))}
-        {phase === "ready" && <Cover image="/images/clay/mascot.webp" title="Ready to pop?" text="Tap as many bubbles as you can in 30 seconds. The mascot bubble is worth 5." button="Start popping" onStart={start} />}
-        {phase === "done" && <Cover image="/images/clay/mascot-point.webp" title={`${score} points!`} text={score > 0 && score >= best ? "That's your best score so far." : `Your best is ${best}. One more go?`} button="Play again" onStart={start} />}
+        {phase === "ready" && <Cover image="/images/real/mascot.webp" title="Ready to pop?" text="Tap as many bubbles as you can in 30 seconds. The mascot bubble is worth 5." button="Start popping" onStart={start} />}
+        {phase === "done" && <Cover image="/images/real/mascot-point.webp" title={`${score} points!`} text={score > 0 && score >= best ? "That's your best score so far." : `Your best is ${best}. One more go?`} button="Play again" onStart={start} />}
       </div>
     </div>
   );

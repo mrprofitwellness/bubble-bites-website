@@ -9,11 +9,14 @@ export interface Product {
   /** Flavouring listed on the label, if any */
   flavouring?: string;
   packagingInner: string;
-  clayImage: string;
-  /** Clay colour for cards and buttons */
-  clay: string;
-  /** Hero background when this flavour is picked */
-  world: string;
+  /** Real picture of what it tastes like */
+  photo: string;
+  /** The two halves of the printed wrapper, and a light tint for buttons and rows */
+  top: string;
+  bottom: string;
+  tint: string;
+  /** Who jumps out when the wrapper is torn */
+  character: { name: string; image: string; about: string };
 }
 
 export const products: Product[] = [
@@ -25,9 +28,11 @@ export const products: Product[] = [
     description: "Bright citrus flavour melted into smooth dark chocolate. The cheerful one.",
     flavouring: "Orange Flavour",
     packagingInner: "/images/packaging/orange-inner.png",
-    clayImage: "/images/clay/orange.webp",
-    clay: "#F9A851",
-    world: "#BFE6F7",
+    photo: "/images/real/orange.webp",
+    top: "#e9591b",
+    bottom: "#35b8ee",
+    tint: "#ffb487",
+    character: { name: "Zing", image: "/images/real/zing.webp", about: "You laugh first and ask questions later. Zing wears half an orange as a helmet and has never once walked anywhere." },
   },
   {
     id: "hazelnut",
@@ -37,9 +42,11 @@ export const products: Product[] = [
     description: "Warm, nutty hazelnut flavour in rich dark chocolate. The cosy one.",
     flavouring: "Hazelnut Flavour",
     packagingInner: "/images/packaging/hazelnut-inner.png",
-    clayImage: "/images/clay/hazelnut.webp",
-    clay: "#7CCBB5",
-    world: "#C9EEDF",
+    photo: "/images/real/hazelnut.webp",
+    top: "#14625c",
+    bottom: "#f0cd9d",
+    tint: "#8fd0c2",
+    character: { name: "Hazel", image: "/images/real/hazel.webp", about: "You give the best hugs and always save someone a seat. Hazel is never seen without a woolly hat, even in May." },
   },
   {
     id: "dark-chocolate",
@@ -48,9 +55,11 @@ export const products: Product[] = [
     tagline: "Pure dark, bold chocolate",
     description: "Deep cocoa and nothing in the way of it. The bold one.",
     packagingInner: "/images/packaging/dark-chocolate-inner.png",
-    clayImage: "/images/clay/chocolate.webp",
-    clay: "#DDB083",
-    world: "#F8DDB9",
+    photo: "/images/real/chocolate.webp",
+    top: "#46302a",
+    bottom: "#f0cd9d",
+    tint: "#d9b28c",
+    character: { name: "Midnight", image: "/images/real/midnight.webp", about: "You are brave, a bit mysterious and probably planning something. Midnight says the cape is for work." },
   },
 ];
 

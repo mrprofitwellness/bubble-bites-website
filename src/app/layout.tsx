@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Fredoka, Playfair_Display } from "next/font/google";
+import { Figtree, Lilita_One, Playfair_Display } from "next/font/google";
 import JsonLd from "@/components/ui/JsonLd";
 import { seo, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const nunito = Nunito({
-  variable: "--font-nunito",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
   display: "swap",
 });
 
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+const lilita = Lilita_One({
+  variable: "--font-lilita",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -25,7 +26,7 @@ const playfair = Playfair_Display({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#BFE6F7",
+  themeColor: "#F26A26",
   width: "device-width",
   initialScale: 1,
 };
@@ -114,7 +115,7 @@ export default function RootLayout({
       <head>
         <JsonLd data={jsonLd} />
       </head>
-      <body className={`${nunito.variable} ${fredoka.variable} ${playfair.variable} antialiased`}>
+      <body className={`${figtree.variable} ${lilita.variable} ${playfair.variable} antialiased`}>
         {children}
       </body>
     </html>

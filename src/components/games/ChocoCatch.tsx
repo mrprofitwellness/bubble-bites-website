@@ -107,13 +107,13 @@ export default function ChocoCatch() {
   return (
     <div>
       <Scores items={[["Score", view.score], ["Lives", view.lives], ["Best", best || "–"]]} />
-      <div ref={stage} onPointerMove={follow} onPointerDown={follow} className="clay-dent relative h-[24rem] sm:h-[28rem] select-none overflow-hidden [--c:#FFE98A] [touch-action:pan-y]">
+      <div ref={stage} onPointerMove={follow} onPointerDown={follow} className="well relative h-[24rem] sm:h-[28rem] select-none overflow-hidden [--c:#FFE98A] [touch-action:pan-y]">
         {view.items.map((it) => (
-          <Image key={it.id} src={`/images/clay/${it.image}.webp`} alt="" width={400} height={400} sizes="64px" draggable={false} className="absolute -ml-7 size-14" style={{ left: `${it.x * 100}%`, top: `${it.y * 100}%` }} />
+          <Image key={it.id} src={`/images/real/${it.image}.webp`} alt="" width={400} height={400} sizes="64px" draggable={false} className="absolute -ml-7 size-14" style={{ left: `${it.x * 100}%`, top: `${it.y * 100}%` }} />
         ))}
-        <Image src="/images/clay/mascot.webp" alt="" width={900} height={1042} sizes="112px" draggable={false} className="absolute bottom-1 -ml-14 h-auto w-28" style={{ left: `${view.x * 100}%` }} />
-        {phase === "ready" && <Cover image="/images/clay/mascot.webp" title="Catch the chocolate" text="Slide the mascot left and right. Catch the treats and dodge the grumpy sugar cubes. Three cubes and it's over." button="Start catching" onStart={start} />}
-        {phase === "done" && <Cover image="/images/clay/sugar.webp" title={`${view.score} caught!`} text={view.score > 0 && view.score >= best ? "That's your best so far." : `Sugar got you this time. Your best is ${best}.`} button="Play again" onStart={start} />}
+        <Image src="/images/real/mascot.webp" alt="" width={900} height={1042} sizes="112px" draggable={false} className="absolute bottom-1 -ml-14 h-auto w-28" style={{ left: `${view.x * 100}%` }} />
+        {phase === "ready" && <Cover image="/images/real/mascot.webp" title="Catch the chocolate" text="Slide the mascot left and right. Catch the treats and dodge the grumpy sugar cubes. Three cubes and it's over." button="Start catching" onStart={start} />}
+        {phase === "done" && <Cover image="/images/real/sugar.webp" title={`${view.score} caught!`} text={view.score > 0 && view.score >= best ? "That's your best so far." : `Sugar got you this time. Your best is ${best}.`} button="Play again" onStart={start} />}
       </div>
       <div className="mt-4 grid grid-cols-2 gap-4">
         <HoldButton way={-1} onHold={steer}>Left</HoldButton>
@@ -127,7 +127,7 @@ export default function ChocoCatch() {
 function HoldButton({ way, onHold, children }: { way: number; onHold: (way: number) => void; children: string }) {
   const stop = () => onHold(0);
   return (
-    <button type="button" onPointerDown={() => onHold(way)} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop} className="clay clay-sm clay-press clay-btn select-none [--c:var(--sky)] [-webkit-touch-callout:none]">
+    <button type="button" onPointerDown={() => onHold(way)} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop} className="slab slab-sm press btn select-none [--c:var(--sky)] [-webkit-touch-callout:none]">
       {children}
     </button>
   );

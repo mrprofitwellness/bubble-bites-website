@@ -5,38 +5,32 @@ import { products } from "@/data/products";
 
 export default function FlavorShowcase() {
   return (
-    <section id="flavors" className="section">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="title max-w-2xl" data-reveal>Three flavours. Expect arguments.</h2>
+    <section id="flavors" className="band crimp !px-0 !pb-0">
+      <h2 className="title mx-auto max-w-[82.5rem] px-5" data-reveal>Three flavours. Expect arguments.</h2>
 
-        {/* The packs stick out 3rem above their cards, so the list starts that much lower */}
-        <ul data-reveal-each className="mt-[calc(var(--head)+3rem)] grid gap-x-6 gap-y-[4.5rem] md:grid-cols-3">
-          {products.map((p) => (
-            <li key={p.id} className="clay card lively flex flex-col items-center !pt-0 text-center" style={{ "--c": p.clay } as React.CSSProperties}>
-              <div className="relative -mt-12 w-[62%] max-w-56">
-                <Image
-                  src={p.packagingInner}
-                  alt={`${p.name} Bubble Bites bar`}
-                  width={730}
-                  height={1000}
-                  sizes="224px"
-                  className="toy h-auto w-full -rotate-3 drop-shadow-[0_16px_14px_rgb(27_47_99/.35)]"
-                />
-                <Image src={p.clayImage} alt="" width={400} height={400} sizes="96px" className="absolute -bottom-5 -right-10 size-24 rotate-12 md:max-lg:-right-6 md:max-lg:size-16" />
-              </div>
-              <h3 className="mt-9 text-3xl md:max-lg:text-2xl font-bold">
-                <Link href={`/flavours/${p.id}`} className="-my-1 inline-block py-1.5 underline-offset-4 hover:underline">{p.name}</Link>
-              </h3>
-              <p className="mt-1 font-display text-lg font-medium">{p.tagline}</p>
-              <p className="mt-3 text-base leading-relaxed">{p.description}</p>
-              <Link href={`/flavours/${p.id}`} aria-label={`Taste and label: ${p.name}`} className="mt-auto flex min-h-11 items-center pt-2 font-bold underline underline-offset-4">
+      {/* Three wrappers side by side, edge to edge */}
+      <ul className="under-title grid lg:grid-cols-3">
+        {products.map((p) => (
+          <li key={p.id} className="lively relative isolate flex flex-col items-center overflow-hidden px-5 pb-12 pt-10 text-center sm:pt-14" style={{ backgroundColor: p.bottom }}>
+            <div className="absolute inset-x-0 top-0 -z-10 h-[23rem] sm:h-[27rem]" style={{ backgroundColor: p.top }} aria-hidden />
+            <h3 className="text-[clamp(2.75rem,4.4vw,4rem)] leading-none text-milk">
+              <Link href={`/flavours/${p.id}`} className="inline-block py-1 underline-offset-8 hover:underline">{p.name}</Link>
+            </h3>
+            <div className="relative mt-8 w-52 sm:w-64">
+              <Image src={p.packagingInner} alt={`${p.name} Bubble Bites bar`} width={730} height={1000} sizes="256px" className="toy food h-auto w-full" />
+              <Image src={p.photo} alt="" width={640} height={640} sizes="176px" className="food absolute -bottom-8 -left-16 h-auto w-32 sm:-left-24 sm:w-44" />
+            </div>
+            <p className="mt-12 font-display text-2xl leading-tight">{p.tagline}</p>
+            <p className="mt-2 max-w-xs text-lg leading-relaxed">{p.description}</p>
+            <div className="mt-auto w-full max-w-xs">
+              <AddToBox product={{ id: p.id, name: p.name }} />
+              <Link href={`/flavours/${p.id}`} aria-label={`Taste and label: ${p.name}`} className="mx-auto mt-3 flex min-h-11 w-fit items-center font-bold underline underline-offset-4">
                 Taste and label
               </Link>
-              <AddToBox product={{ id: p.id, name: p.name }} />
-            </li>
-          ))}
-        </ul>
-      </div>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -24,9 +24,9 @@ export default function ParentsPage() {
     <>
       <JsonLd data={breadcrumb("For parents", "/parents")} />
       <JsonLd data={jsonLd} />
-      <PageHero title="You read the label. Good." intro="So do we. These are the questions parents ask about a chocolate bar for kids, with the plain answers." image="/images/clay/mascot-point.webp" world="#BFE6F7" />
+      <PageHero title="You read the label. Good." intro="So do we. These are the questions parents ask about a chocolate bar for kids, with the plain answers." image="/images/real/mascot-point.webp" top="var(--tang)" bottom="var(--sky)" />
       <div className="section">
-        <div className="mx-auto max-w-6xl space-y-[calc(var(--gap)/2)]">
+        <div className="mx-auto max-w-7xl space-y-[calc(var(--gap)/2)]">
         {faqs.map((g) => (
           <section key={g.group} className="grid items-start gap-x-12 gap-y-6 lg:grid-cols-[1fr_2fr]">
             <h2 className="title-sm">{g.group}</h2>

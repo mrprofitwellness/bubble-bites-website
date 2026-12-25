@@ -11,7 +11,7 @@ export default function Cover({ image, title, text, button, onStart }: Props) {
         <h3 className="text-3xl font-bold sm:text-4xl">{title}</h3>
         <p className="mx-auto mt-1 max-w-sm text-base leading-relaxed sm:mt-2 sm:text-lg">{text}</p>
       </div>
-      <button type="button" onClick={onStart} className="clay clay-sm clay-press clay-btn mt-2 [--c:var(--sun)]">{button}</button>
+      <button type="button" onClick={onStart} className="slab slab-sm press btn mt-2 [--c:var(--sun)]">{button}</button>
     </div>
   );
 }

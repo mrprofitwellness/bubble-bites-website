@@ -16,19 +16,19 @@ export default function IngredientsPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Ingredients", "/ingredients")} />
-      <PageHero title="What goes into a bar, and why" intro="A 13g bar doesn't have room for much. Here is what we put in it, in words you don't need a chemistry degree for." image="/images/clay/shankhpushpi.webp" world="#DDEFB8" />
+      <PageHero title="What goes into a bar, and why" intro="A 13g bar doesn't have room for much. Here is what we put in it, in words you don't need a chemistry degree for." image="/images/real/shankhpushpi.webp" top="var(--teal)" bottom="var(--caramel)" />
 
       <section className="section">
-        <div className="mx-auto max-w-6xl space-y-6" data-reveal-each>
+        <div className="mx-auto max-w-7xl space-y-6" data-reveal-each>
           {ingredientGroups.map((g) => (
-            <div key={g.title} className="clay panel lively grid items-center gap-6 md:grid-cols-[10rem_1fr] md:gap-10 lg:grid-cols-[14rem_1fr] lg:gap-12" style={{ "--c": g.clay } as React.CSSProperties}>
-              <Image src={g.image} alt="" width={400} height={400} sizes="224px" className="toy mx-auto size-40 lg:size-56" />
+            <div key={g.title} className="slab panel lively grid items-center gap-6 md:grid-cols-[10rem_1fr] md:gap-10 lg:grid-cols-[14rem_1fr] lg:gap-12" style={{ "--c": g.slab } as React.CSSProperties}>
+              <Image src={g.image} alt="" width={400} height={400} sizes="224px" className="toy food mx-auto size-44 lg:size-56" />
               <div>
                 <h2 className="title-sm">{g.title}</h2>
                 <dl className={`mt-5 grid gap-x-8 gap-y-6 lg:grid-cols-2 ${g.items.length === 3 ? "lg:grid-cols-3" : ""}`}>
                   {g.items.map((item) => (
                     <div key={item.name}>
-                      <dt className="font-display text-2xl font-semibold">{item.name}</dt>
+                      <dt className="font-display text-2xl leading-tight">{item.name}</dt>
                       <dd className="mt-1 text-lg leading-relaxed">{item.text}</dd>
                     </div>
                   ))}
@@ -42,7 +42,7 @@ export default function IngredientsPage() {
       <Nutrition />
 
       <section className="section !pb-[var(--gap)]">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           <h2 className="title-sm">Where we checked our facts</h2>
           <ul className="mt-5 max-w-3xl text-lg">
             {sources.map((s) => (
@@ -51,7 +51,7 @@ export default function IngredientsPage() {
               </li>
             ))}
           </ul>
-          <Link href="/parents" className="clay clay-sm clay-press clay-btn mt-8 [--c:var(--sun)]">Questions parents ask</Link>
+          <Link href="/parents" className="slab slab-sm press btn mt-8 [--c:var(--sun)]">Questions parents ask</Link>
         </div>
       </section>
     </>

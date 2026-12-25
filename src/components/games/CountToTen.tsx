@@ -70,7 +70,7 @@ export default function CountToTen() {
   return (
     <div>
       <Scores items={[["Found", `${found}/10`], ["Chances", chances], ["Best", best ? `${best}/${CHANCES}` : "–"]]} />
-      <div className="clay-dent relative min-h-[24rem] p-3 [--c:#F9A851] sm:min-h-[28rem] sm:p-6">
+      <div className="well relative min-h-[24rem] p-3 [--c:#ffa46e] sm:min-h-[28rem] sm:p-6">
         <p aria-live="polite" className="flex min-h-12 items-center justify-center font-display text-2xl font-bold sm:text-3xl">{message}</p>
         {tiles.length > 0 && (
           <div className="mx-auto mt-2 max-w-lg space-y-3 sm:space-y-4">
@@ -86,7 +86,7 @@ export default function CountToTen() {
                       type="button"
                       onClick={() => open(i)}
                       aria-label={`Tile ${i + 1}: ${up ? n : "face down"}`}
-                      className={`clay clay-sm clay-press grid aspect-square w-[22%] place-items-center font-display text-3xl font-bold tabular-nums sm:text-5xl ${right ? "[--c:var(--leaf)]" : i === wrong ? "[--c:#FF9C8F]" : up ? "" : "[--c:var(--sky)]"}`}
+                      className={`slab slab-sm press grid aspect-square w-[22%] place-items-center font-display text-3xl font-bold tabular-nums sm:text-5xl ${right ? "[--c:var(--leaf)]" : i === wrong ? "[--c:#FF9C8F]" : up ? "" : "[--c:var(--sky)]"}`}
                     >
                       <span key={up ? "up" : "down"} className={up ? "jelly" : ""}>{up ? n : "?"}</span>
                     </button>
@@ -96,9 +96,9 @@ export default function CountToTen() {
             ))}
           </div>
         )}
-        {phase === "ready" && <Cover image="/images/clay/mascot-point.webp" title="Can you count to 10?" text="You get one 2-second look. Then open the numbers in order from 1 to 10. One mistake and it's back to 1. You have 5 chances." button="I'm ready" onStart={start} />}
-        {phase === "won" && <Cover image="/images/clay/mascot.webp" title="You win!" text={chances === CHANCES ? "1 to 10 without a single mistake. Brilliant!" : `You made it to 10 with ${chances} ${chances === 1 ? "chance" : "chances"} left.`} button="Play again" onStart={start} />}
-        {phase === "lost" && <Cover image="/images/clay/sugar.webp" title="Out of chances" text="You didn't make it to 10 this time. Shake it off and have another go." button="Try again" onStart={start} />}
+        {phase === "ready" && <Cover image="/images/real/mascot-point.webp" title="Can you count to 10?" text="You get one 2-second look. Then open the numbers in order from 1 to 10. One mistake and it's back to 1. You have 5 chances." button="I'm ready" onStart={start} />}
+        {phase === "won" && <Cover image="/images/real/mascot.webp" title="You win!" text={chances === CHANCES ? "1 to 10 without a single mistake. Brilliant!" : `You made it to 10 with ${chances} ${chances === 1 ? "chance" : "chances"} left.`} button="Play again" onStart={start} />}
+        {phase === "lost" && <Cover image="/images/real/sugar.webp" title="Out of chances" text="You didn't make it to 10 this time. Shake it off and have another go." button="Try again" onStart={start} />}
       </div>
     </div>
   );

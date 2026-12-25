@@ -16,12 +16,12 @@ export default function SnackIdeasPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Snack ideas", "/snack-ideas")} />
-      <PageHero title="Small bar, big ideas" intro="Four things to make with one bar. Kids can do most of it. Grown-ups handle the blender and the knife." image="/images/clay/shake.webp" world="#FFE98A" />
+      <PageHero title="Small bar, big ideas" intro="Four things to make with one bar. Kids can do most of it. Grown-ups handle the blender and the knife." image="/images/real/shake.webp" top="var(--tang)" bottom="var(--sun)" />
       <section className="section">
-        <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2" data-reveal-each>
+        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2" data-reveal-each>
           {ideas.map((r) => (
-            <article key={r.title} className="clay panel lively" style={{ "--c": r.clay } as React.CSSProperties}>
-              <Image src={r.image} alt="" width={400} height={400} sizes="192px" className="toy mx-auto size-48" />
+            <article key={r.title} className="slab panel lively" style={{ "--c": r.slab } as React.CSSProperties}>
+              <Image src={r.image} alt="" width={400} height={400} sizes="192px" className="toy food mx-auto size-56 sm:size-64" />
               <h2 className="mt-6 title-sm">
                 {/* Hyphenated words stay on one line */}
                 {r.title.split(" ").map((w, i) => <Fragment key={i}>{i > 0 && " "}<span className="whitespace-nowrap">{w}</span></Fragment>)}

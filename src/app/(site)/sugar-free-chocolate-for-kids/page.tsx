@@ -25,10 +25,10 @@ export default function GuidePage() {
   return (
     <>
       <JsonLd data={breadcrumb("Sugar-free chocolate for kids", path)} />
-      <PageHero title="Sugar-free chocolate for kids, explained" intro="We make one, so we're not neutral. That's why this guide includes the awkward bits too." image="/images/clay/maltitol.webp" world="#BFE6F7" />
+      <PageHero title="Sugar-free chocolate for kids, explained" intro="We make one, so we're not neutral. That's why this guide includes the awkward bits too." image="/images/real/maltitol.webp" top="var(--choc)" bottom="var(--caramel)" />
 
       <article className="section">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl space-y-12 text-lg leading-relaxed">
             <section>
               <h2 className="title-sm">Is it OK for children?</h2>
@@ -51,7 +51,7 @@ export default function GuidePage() {
           <h2 className="title mt-[calc(var(--gap)/2)]" data-reveal>Four things to check on any label</h2>
           <ul data-reveal-each className="under-title grid gap-6 md:grid-cols-2">
             {checks.map((c, i) => (
-              <li key={c.title} className="clay card" style={{ "--c": ["var(--sun)", "var(--sky)", "var(--leaf)", "#F9A851"][i] } as React.CSSProperties}>
+              <li key={c.title} className="slab card" style={{ "--c": ["var(--sun)", "var(--sky)", "var(--leaf)", "#ffa46e"][i] } as React.CSSProperties}>
                 <h3 className="text-2xl font-bold leading-tight">{c.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed">{c.text}</p>
               </li>

@@ -30,8 +30,8 @@ export const flavourNotes: Record<Product["id"], { first: string; then: string; 
 export const ingredientGroups = [
   {
     title: "The chocolate",
-    clay: "#DDB083",
-    image: "/images/clay/cocoa.webp",
+    slab: "var(--caramel)",
+    image: "/images/real/cocoa.webp",
     items: [
       { name: "Cocoa mass", text: "Cocoa beans, roasted and ground until they turn into a thick, dark paste. This is where the chocolate taste comes from." },
       { name: "Cocoa butter", text: "The natural fat inside the cocoa bean. It is solid in your hand and melts in your mouth. It is also why a bar this small has 5.27g of fat per serving." },
@@ -39,8 +39,8 @@ export const ingredientGroups = [
   },
   {
     title: "The sweetness",
-    clay: "var(--sky)",
-    image: "/images/clay/maltitol.webp",
+    slab: "var(--sky)",
+    image: "/images/real/maltitol.webp",
     items: [
       { name: "Maltitol", text: "A sweetener called a sugar alcohol, or polyol. It tastes close to sugar, has fewer calories per gram, and the bacteria that cause tooth decay can't feed on it easily." },
       { name: "Worth knowing", text: "Polyols may have a laxative effect. Too much can upset a small tummy, so treat this as a one-bar snack." },
@@ -48,8 +48,8 @@ export const ingredientGroups = [
   },
   {
     title: "The herbs",
-    clay: "var(--leaf)",
-    image: "/images/clay/brahmi.webp",
+    slab: "var(--leaf)",
+    image: "/images/real/herbs.webp",
     items: [
       { name: "Shankhpushpi", text: "A small flowering plant used in Ayurveda for generations. Traditional texts link it with memory and calm. Modern studies in people are still few." },
       { name: "Brahmi", text: "A creeping herb that grows in wet places, also known as Bacopa. It is traditionally linked with learning and focus. Early research is interesting, but it is not settled, so we won't promise better marks." },
@@ -57,8 +57,8 @@ export const ingredientGroups = [
   },
   {
     title: "The helpers",
-    clay: "#F9A851",
-    image: "/images/clay/flavour.webp",
+    slab: "#ffb487",
+    image: "/images/real/flavour.webp",
     items: [
       { name: "Lecithin", text: "An emulsifier. It helps the cocoa and the cocoa butter stay mixed, so the chocolate is smooth and not grainy." },
       { name: "Flavouring", text: "Orange Flavour in the Orange bar and Hazelnut Flavour in the Hazelnut bar. Dark Chocolate has none." },
@@ -104,8 +104,8 @@ export const faqs = [
 ];
 
 export const ideas = [
-  { title: "Choco-crumble shake", time: "5 minutes", clay: "#E9BE97", image: "/images/clay/shake.webp", flavour: "Hazelnut", need: ["1 Hazelnut bar", "1 glass of cold milk", "1 ripe banana"], steps: ["Chill the bar, then crumble it with your fingers.", "Blend the milk, the banana and half the crumbs.", "Pour, then shower the rest on top."] },
-  { title: "Banana boats", time: "5 minutes", clay: "var(--sun)", image: "/images/clay/banana.webp", flavour: "Dark Chocolate", need: ["1 Dark Chocolate bar", "1 banana", "A spoon of thick curd"], steps: ["Slice the banana down the middle.", "Spoon the curd into the gap.", "Break the bar into pieces and give your boat a crew."] },
-  { title: "Orange sunrise bowl", time: "3 minutes", clay: "#F9A851", image: "/images/clay/orange.webp", flavour: "Orange", need: ["1 Orange bar", "A small bowl of curd", "Orange segments"], steps: ["Fill the bowl with curd.", "Fan the orange segments on one side, like a sun.", "Chop the bar and scatter it across the sky."] },
-  { title: "The no-melt lunchbox", time: "2 minutes", clay: "var(--sky)", image: "/images/clay/lunchbox.webp", flavour: "Any flavour", need: ["1 bar, straight from the fridge", "A small steel dabba", "Fruit and something crunchy"], steps: ["Keep the bar in the fridge overnight.", "Pack it in its own dabba, away from anything warm.", "Add fruit and roasted chana or makhana."] },
+  { title: "Choco-crumble shake", time: "5 minutes", slab: "var(--caramel)", image: "/images/real/shake.webp", flavour: "Hazelnut", need: ["1 Hazelnut bar", "1 glass of cold milk", "1 ripe banana"], steps: ["Chill the bar, then crumble it with your fingers.", "Blend the milk, the banana and half the crumbs.", "Pour, then shower the rest on top."] },
+  { title: "Banana boats", time: "5 minutes", slab: "var(--sun)", image: "/images/real/banana.webp", flavour: "Dark Chocolate", need: ["1 Dark Chocolate bar", "1 banana", "A spoon of thick curd"], steps: ["Slice the banana down the middle.", "Spoon the curd into the gap.", "Break the bar into pieces and give your boat a crew."] },
+  { title: "Orange sunrise bowl", time: "3 minutes", slab: "#ffb487", image: "/images/real/orange.webp", flavour: "Orange", need: ["1 Orange bar", "A small bowl of curd", "Orange segments"], steps: ["Fill the bowl with curd.", "Fan the orange segments on one side, like a sun.", "Chop the bar and scatter it across the sky."] },
+  { title: "The no-melt lunchbox", time: "2 minutes", slab: "var(--sky)", image: "/images/real/lunchbox.webp", flavour: "Any flavour", need: ["1 bar, straight from the fridge", "A small steel dabba", "Fruit and something crunchy"], steps: ["Keep the bar in the fridge overnight.", "Pack it in its own dabba, away from anything warm.", "Add fruit and roasted chana or makhana."] },
 ];

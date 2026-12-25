@@ -8,19 +8,19 @@ import CountToTen from "./CountToTen";
 import SnackMatch from "./SnackMatch";
 
 const games = [
-  { id: "pop", name: "Bubble Pop", hint: "Quick fingers", image: "orange", clay: "var(--sky)", Game: BubblePop },
-  { id: "match", name: "Snack Match", hint: "Sharp memory", image: "lunchbox", clay: "var(--leaf)", Game: SnackMatch },
-  { id: "catch", name: "Choco Catch", hint: "Fast feet", image: "chocolate", clay: "var(--sun)", Game: ChocoCatch },
-  { id: "count", name: "Count to 10", hint: "Super focus", image: "mascot-point", clay: "#F9A851", Game: CountToTen },
+  { id: "pop", name: "Bubble Pop", hint: "Quick fingers", image: "orange", slab: "var(--sky)", Game: BubblePop },
+  { id: "match", name: "Snack Match", hint: "Sharp memory", image: "lunchbox", slab: "var(--leaf)", Game: SnackMatch },
+  { id: "catch", name: "Choco Catch", hint: "Fast feet", image: "chocolate", slab: "var(--sun)", Game: ChocoCatch },
+  { id: "count", name: "Count to 10", hint: "Super focus", image: "mascot-point", slab: "#ffa46e", Game: CountToTen },
 ];
 
 export default function GameRoom() {
   const [active, setActive] = useState(0);
   const panel = useRef<HTMLElement>(null);
-  const { name, clay, Game } = games[active];
+  const { name, slab, Game } = games[active];
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-5xl">
       <div role="group" aria-label="Pick a game" className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-6">
         {games.map((g, i) => (
           <button
@@ -31,17 +31,17 @@ export default function GameRoom() {
               setActive(i);
               panel.current?.scrollIntoView({ block: "start" });
             }}
-            className="clay clay-sm clay-press flex flex-col items-center px-2 py-4 text-center font-display"
-            style={{ "--c": g.clay } as React.CSSProperties}
+            className="slab slab-sm press flex flex-col items-center px-2 py-4 text-center font-display"
+            style={{ "--c": g.slab } as React.CSSProperties}
           >
-            <Image src={`/images/clay/${g.image}.webp`} alt="" width={400} height={400} sizes="96px" className="size-16 object-contain sm:size-24" />
-            <span className="mt-1 text-lg font-bold leading-tight sm:text-2xl">{g.name}</span>
+            <Image src={`/images/real/${g.image}.webp`} alt="" width={400} height={400} sizes="128px" className="size-20 object-contain sm:size-32" />
+            <span className="mt-1 text-lg font-bold leading-tight sm:text-3xl">{g.name}</span>
             <span className="text-base max-sm:hidden">{g.hint}</span>
           </button>
         ))}
       </div>
 
-      <section ref={panel} aria-label={name} className="clay mt-6 scroll-mt-24 p-4 sm:p-8" style={{ "--c": clay } as React.CSSProperties}>
+      <section ref={panel} aria-label={name} className="slab mt-6 scroll-mt-24 p-4 sm:p-8" style={{ "--c": slab } as React.CSSProperties}>
         <h2 className="mb-2 text-center text-3xl sm:mb-4 font-bold sm:text-5xl">{name}</h2>
         <Game />
       </section>

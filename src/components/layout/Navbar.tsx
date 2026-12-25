@@ -34,13 +34,15 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-4 sm:top-5">
-      <nav aria-label="Main" className="clay clay-sm mx-auto max-w-6xl py-2 pl-3 pr-2 sm:pl-5">
+    <header className="fixed inset-x-0 top-0 z-50 bg-milk">
+      {/* The bottom edge is cut like a wrapper */}
+      <span className="absolute inset-x-0 top-[calc(100%-1px)] h-[calc(var(--tooth)/2)] bg-[conic-gradient(from_-45deg_at_50%_100%,var(--milk)_90deg,transparent_0)] bg-[length:var(--tooth)_100%] bg-[position:50%_0]" aria-hidden />
+      <nav aria-label="Main" className="relative mx-auto max-w-[82.5rem] px-5 py-2">
         <div className="flex items-center justify-between gap-2">
           <Link href="/" onClick={() => setOpen(false)} className="flex min-h-12 items-center">
             {/* Taller than the bar on purpose: the negative margin stops it stretching the bar.
                 Keep it free of rotation and CSS filters, which blur it on standard-resolution screens. */}
-            <Image src="/images/logos/logo-header.svg" alt="Bubble Bites home" width={676} height={364} className="-my-6 h-auto w-28 sm:w-44 lg:w-[12.5rem]" priority />
+            <Image src="/images/logos/logo-header.svg" alt="Bubble Bites home" width={676} height={364} className="relative z-10 -mb-8 -mt-1 h-auto w-28 sm:-mb-12 sm:w-40 lg:w-44" priority />
           </Link>
 
           <div className="hidden items-center lg:flex">
@@ -49,7 +51,7 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 aria-current={path.startsWith(l.match) ? "page" : undefined}
-                className="flex min-h-12 items-center rounded-full px-3 font-display font-medium transition-colors hover:bg-sky-soft xl:px-4 aria-[current=page]:bg-sky-soft"
+                className="flex min-h-12 items-center rounded-lg px-3 font-display text-lg transition-colors hover:bg-ink/[.07] xl:px-4 aria-[current=page]:bg-ink/10"
               >
                 {l.label}
               </Link>
@@ -57,7 +59,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-1">
-            <Link href="/#contact" onClick={() => setOpen(false)} className="clay clay-sm clay-press clay-btn whitespace-nowrap !min-h-12 !px-4 !text-base [--c:var(--sun)]">
+            <Link href="/#contact" onClick={() => setOpen(false)} className="slab slab-sm press btn whitespace-nowrap !min-h-11 !px-4 !text-lg [--c:var(--sun)]">
               <span key={total} className={total ? "jelly" : ""}>{box}</span>
             </Link>
             <button
@@ -66,16 +68,16 @@ export default function Navbar() {
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="flex min-h-12 min-w-16 items-center justify-center rounded-full px-2 font-display font-semibold lg:hidden"
+              className="flex min-h-12 min-w-16 items-center justify-center rounded-lg px-2 font-display text-lg lg:hidden"
             >
               {open ? "Close" : "Menu"}
             </button>
           </div>
         </div>
 
-        <div id="mobile-menu" hidden={!open} className="pb-3 pr-3 lg:hidden">
+        <div id="mobile-menu" hidden={!open} className="pb-4 pt-8 lg:hidden">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center font-display text-xl font-medium">
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center font-display text-2xl">
               {l.label}
             </Link>
           ))}

@@ -1,6 +1,7 @@
 import GameRoom from "@/components/games/GameRoom";
 import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
+import Link from "next/link";
 import { breadcrumb, seo } from "@/lib/seo";
 
 export const metadata = seo({
@@ -13,12 +14,19 @@ export default function GamesPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Games", "/games")} />
-      <PageHero title="Playtime!" intro="Four quick games for snack breaks, car rides and waiting for dinner. Pick one and go." image="/images/clay/mascot.webp" world="#C9EEDF" />
+      <PageHero title="Playtime!" intro="Four quick games for snack breaks, car rides and waiting for dinner. Pick one and go." image="/images/real/mascot.webp" top="var(--teal)" bottom="var(--leaf)" />
       <div className="section !pb-[var(--gap)] max-sm:!px-4">
         <GameRoom />
-        <div className="mx-auto mt-[calc(var(--gap)/2)] max-w-2xl text-lg leading-relaxed">
+        <div className="slab mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-between gap-5 p-6 sm:p-8 [--c:#ff9cc2]">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">Rather draw something?</h2>
+            <p className="mt-2 text-lg">Design a chocolate wrapper with your own name on it.</p>
+          </div>
+          <Link href="/make-a-wrapper" className="slab slab-sm press btn [--c:var(--sun)]">Make my wrapper</Link>
+        </div>
+        <div className="mx-auto mt-[calc(var(--gap)/2)] max-w-5xl text-lg leading-relaxed">
           <h2 className="title-sm">For grown-ups</h2>
-          <p className="mt-3">The games are free, with no sign-up and nothing to buy inside them. Best scores are saved only on this device.</p>
+          <p className="mt-3 max-w-2xl">The games are free, with no sign-up and nothing to buy inside them. Best scores are saved only on this device.</p>
         </div>
       </div>
     </>

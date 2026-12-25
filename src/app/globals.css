@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  /* Clay colours, sampled from the Bubble Bites logo */
-  --sky: #62c1e5;
-  --sky-soft: #bfe6f7;
-  --sky-pale: #e6f5fc;
-  --sun: #fcdd45;
-  --tang: #f59432;
-  --leaf: #a8ce4b;
-  --milk: #fffaf1;
-  --choc: #54301f;
-  --ink: #1b2f63;
-  --ink-soft: #3d4f7e;
+  /* Sampled from the printed packs */
+  --sky: #35b8ee;
+  --sky-soft: #cdebfa;
+  --sky-pale: #fff4e0;   /* page background */
+  --sun: #ffcf24;
+  --tang: #e9591b;
+  --leaf: #93c83e;
+  --teal: #14625c;
+  --caramel: #f0cd9d;
+  --berry: #c0121d;
+  --milk: #fffdf8;
+  --choc: #3a1c11;
+  --ink: #2b130a;
+  --ink-soft: #6a4636;
 
   /* Older names, still used by the /reel pages */
   --bb-teal: #1b7a6e;
@@ -21,18 +24,21 @@
 }
 
 @theme inline {
-  --color-sky-clay: var(--sky);
+  --color-sky: var(--sky);
   --color-sky-soft: var(--sky-soft);
   --color-sky-pale: var(--sky-pale);
   --color-sun: var(--sun);
   --color-tang: var(--tang);
   --color-leaf: var(--leaf);
   --color-milk: var(--milk);
+  --color-teal: var(--teal);
+  --color-caramel: var(--caramel);
+  --color-berry: var(--berry);
   --color-choc: var(--choc);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
-  --font-sans: var(--font-nunito), system-ui, sans-serif;
-  --font-display: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-lilita), var(--font-figtree), system-ui, sans-serif;
   --font-serif: var(--font-playfair), serif;
 }
 
@@ -41,169 +47,118 @@
   body {
     background: var(--sky-pale);
     color: var(--ink);
-    font-family: var(--font-nunito), system-ui, sans-serif;
+    font-family: var(--font-figtree), system-ui, sans-serif;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    font-synthesis: none; /* the display font has one weight; never fake a bold */
   }
   h1, h2, h3 {
-    font-family: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+    font-family: var(--font-lilita), var(--font-figtree), system-ui, sans-serif;
     text-wrap: balance;
+    letter-spacing: .005em;
   }
   p, li, dd { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .on-dark :focus-visible { outline-color: var(--sun); }
 }
 
-/* Clay: a soft lump lit from the top left. Set --c to its colour.
-   Highlight, shade and cast shadow are all mixed from that colour. */
+/* The site is built like the wrapper: flat pack colours, crimped zigzag edges, real food on top.
+   Set --c to the colour of a slab, a button or a crimped section. */
 @layer components {
   /* One spacing system for every page.
      --gap: the space between two sections. Each section carries half above and half below.
      --head: from a section heading to its content. */
-  :root { --gap: clamp(5rem, 9vw, 8rem); --head: clamp(2.25rem, 4vw, 3.5rem); --wave: clamp(2.5rem, 5.5vw, 5rem); --drip: clamp(3.5rem, 7vw, 6rem); }
+  :root { --gap: clamp(5rem, 9vw, 8rem); --head: clamp(2.25rem, 4vw, 3.5rem); --tooth: clamp(18px, 2vw, 28px); }
   .section { padding: calc(var(--gap) / 2) 1.25rem; }
-  /* Coloured openings: room for the floating menu above, the wave below */
-  .section-hero { padding: calc(var(--gap) / 2 + 5.5rem) 1.25rem calc(var(--gap) / 2 + var(--wave)); }
-  .title { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 700; line-height: 1.05; }
-  .title-sm { font-size: clamp(1.875rem, 3.4vw, 2.75rem); font-weight: 700; line-height: 1.1; }
+  /* A full-width band in its own colour needs the whole gap inside it */
+  .band { position: relative; padding: calc(var(--gap) * .8) 1.25rem; background-color: var(--c); }
+  .section-hero { padding: calc(var(--gap) / 2 + 5.5rem) 1.25rem calc(var(--gap) / 2); }
+  .title { font-size: clamp(2.6rem, 5.6vw, 4.75rem); line-height: 1; }
+  .title-sm { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; }
   .under-title { margin-top: var(--head); }
-  .panel { padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .panel { padding: clamp(1.5rem, 4vw, 3.25rem); }
   .card { padding: clamp(1.5rem, 2.6vw, 2.25rem); }
 
-  .clay {
-    --c: var(--milk);
-    --d: 1;
-    background-color: var(--c);
-    border-radius: 2.5rem;
-    box-shadow:
-      inset calc(8px * var(--d)) calc(8px * var(--d)) calc(14px * var(--d)) color-mix(in oklab, var(--c), white 65%),
-      inset calc(-8px * var(--d)) calc(-10px * var(--d)) calc(16px * var(--d)) color-mix(in oklab, var(--c), var(--ink) 20%),
-      0 calc(18px * var(--d)) calc(30px * var(--d)) calc(-10px * var(--d)) color-mix(in srgb, var(--ink) 34%, transparent);
-    transition: background-color .4s, box-shadow .2s, transform .35s cubic-bezier(.34, 1.7, .5, 1);
+  /* The zigzag cut of a wrapper, with the pressed ridges just inside it.
+     It bites into whatever comes before the section. */
+  .crimp { --c: var(--milk); }
+  .crimp::before, .crimp::after { content: ""; position: absolute; inset-inline: 0; pointer-events: none; }
+  .crimp::before {
+    bottom: calc(100% - 1px); height: calc(var(--tooth) / 2);
+    background: conic-gradient(from 135deg at 50% 0, var(--c) 90deg, transparent 0) 50% 0 / var(--tooth) 100%;
   }
-  .clay-sm { --d: .5; border-radius: 1.5rem; }
-  .clay-dent {
-    --c: var(--milk);
-    background-color: color-mix(in oklab, var(--c), var(--ink) 5%);
-    border-radius: 1.75rem;
-    box-shadow:
-      inset 5px 6px 12px color-mix(in oklab, var(--c), var(--ink) 24%),
-      inset -5px -6px 10px color-mix(in oklab, var(--c), white 70%);
+  .crimp::after {
+    top: 6px; height: 27px;
+    background: repeating-linear-gradient(transparent, rgb(0 0 0 / .07) 4px, rgb(255 255 255 / .1) 5px, transparent 9px);
   }
-  .clay-press { cursor: pointer; touch-action: manipulation; }
-  .clay-press:hover { transform: translateY(-3px); }
-  /* Squash like something soft, and sink into the page */
-  .clay-press:active, .clay-press[aria-pressed="true"] {
-    box-shadow:
-      inset 5px 7px 12px color-mix(in oklab, var(--c), var(--ink) 30%),
-      inset -4px -5px 9px color-mix(in oklab, var(--c), white 55%);
+
+  .slab { --c: var(--milk); background-color: var(--c); border-radius: 1.25rem; }
+  .slab-sm { border-radius: .875rem; }
+  .well { --c: var(--milk); background-color: var(--c); border-radius: 1.25rem; box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--c), var(--ink) 14%); }
+
+  /* Anything you can press has a solid edge underneath and goes down when you push it */
+  .press {
+    --edge: color-mix(in oklab, var(--c), var(--ink) 32%);
+    cursor: pointer; touch-action: manipulation;
+    box-shadow: 0 5px 0 var(--edge);
+    transition: background-color .2s, box-shadow .1s, translate .1s;
   }
-  .clay-press:active { transform: scale(1.04, .92); }
-  .clay-btn {
+  @media (hover: hover) { .press:hover { background-color: color-mix(in oklab, var(--c), #fff 22%); } }
+  .press:active, .press[aria-pressed="true"] { translate: 0 4px; box-shadow: 0 1px 0 var(--edge); }
+  .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-    min-height: 3.5rem; padding: .75rem 1.75rem; white-space: nowrap; border-radius: 999px;
-    font-family: var(--font-fredoka), sans-serif; font-weight: 600; font-size: 1.125rem;
-    color: var(--ink);
+    min-height: 3.5rem; padding: .7rem 1.6rem; white-space: nowrap;
+    font-family: var(--font-lilita), sans-serif; font-size: 1.25rem; line-height: 1; color: var(--ink);
   }
+  .food { filter: drop-shadow(0 12px 10px rgb(43 19 10 / .28)); }
   .bubble {
     position: absolute; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle at 32% 28%, #fff 0 9%, transparent 11%),
-      radial-gradient(circle at 50% 50%, rgb(255 255 255 / .12) 45%, rgb(255 255 255 / .75) 100%);
-    box-shadow: 0 10px 18px -6px color-mix(in srgb, var(--ink) 22%, transparent);
+      radial-gradient(circle at 50% 50%, rgb(255 255 255 / .12) 45%, rgb(255 255 255 / .8) 100%);
   }
 }
 
-@keyframes bob { 50% { transform: translateY(-12px) rotate(var(--tilt, 0deg)); } }
-@keyframes jelly {
-  0% { transform: scale(.86, 1.1); }
-  45% { transform: scale(1.06, .95); }
-  70% { transform: scale(.98, 1.02); }
-  100% { transform: none; }
-}
+/* Motion */
+@keyframes bob { 50% { transform: translateY(-10px) rotate(var(--tilt, 0deg)); } }
+@keyframes jelly { 0% { transform: scale(.88); } 55% { transform: scale(1.06); } 100% { transform: none; } }
 @keyframes rise { from { top: 100%; } to { top: -7rem; } }
 @keyframes appear { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
-@keyframes hop {
-  0% { transform: scale(1.1, .84); }
-  40% { transform: translateY(-16%) scale(.95, 1.07); }
-  75% { transform: scale(1.07, .92); }
-  100% { transform: none; }
-}
-@keyframes pop {
-  0% { transform: translate(var(--fx), var(--fy)) scale(.2); opacity: 0; }
-  100% { transform: none; opacity: 1; }
-}
-.hop { animation: hop .6s ease-out; transform-origin: bottom; }
-.pop { animation: pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
-@keyframes reveal-rise { from { opacity: 0; translate: 0 3.5rem; scale: .94 1.05; } 60% { opacity: 1; scale: 1.015 .985; } }
-@keyframes reveal-pop { from { opacity: 0; scale: .4; rotate: -25deg; } 50% { opacity: 1; } }
+@keyframes land { from { transform: translateY(-10%) rotate(-5deg) scale(.84); } 60% { transform: translateY(1.5%) rotate(1deg); } }
+@keyframes enter { from { translate: 0 1.5rem; } }
+@keyframes reveal-rise { from { opacity: 0; translate: 0 2.5rem; } }
+@keyframes reveal-pop { from { opacity: 0; scale: .5; rotate: -14deg; } 60% { opacity: 1; scale: 1.05; } }
 @keyframes reveal-fan { from { opacity: 0; rotate: 0deg; translate: var(--from, 0) 2rem; } 40% { opacity: 1; } }
-@keyframes reveal-melt { from { transform: scaleY(.12); } 70% { transform: scaleY(1.08); } }
-@keyframes enter { from { translate: 0 1.75rem; scale: .97 1.05; } }
+
+.bob { animation: bob 5s ease-in-out infinite; }
+.jelly { animation: jelly .35s ease-out; }
+.rise { animation: rise 4s linear forwards; }
+.land { animation: land .5s cubic-bezier(.2, .8, .3, 1); transform-origin: bottom; }
+/* First thing on the page: moves in but is never invisible, so it doesn't delay reading */
+.enter { animation: enter .55s cubic-bezier(.2, .8, .3, 1) backwards; }
 
 /* Set by ScrollMotion */
 [data-motion="wait"] { opacity: 0; }
-[data-reveal="melt"][data-motion="wait"] { opacity: 1; transform: scaleY(.12); }
-[data-motion="in"] { animation: reveal-rise .75s cubic-bezier(.3, 1.35, .5, 1) var(--wait, 0ms) backwards; }
+[data-motion="in"] { animation: reveal-rise .6s cubic-bezier(.2, .8, .3, 1) var(--wait, 0ms) backwards; }
 [data-reveal="pop"][data-motion="in"], [data-reveal-each="pop"] > [data-motion="in"] { animation-name: reveal-pop; }
-[data-reveal-each="fan"] > [data-motion="in"] { animation-name: reveal-fan; animation-duration: .9s; }
-[data-reveal="melt"] { transform-origin: top; }
-[data-reveal="melt"][data-motion="in"] { animation: reveal-melt 1.8s cubic-bezier(.35, .1, .25, 1) backwards; }
+[data-reveal-each="fan"] > [data-motion="in"] { animation-name: reveal-fan; animation-duration: .8s; }
 @media print { [data-motion="wait"] { opacity: 1; } }
 
-/* First thing on the page: moves in but is never invisible, so it doesn't delay reading */
-.enter { animation: enter .7s cubic-bezier(.3, 1.35, .5, 1) backwards; }
-
-/* Cards whose picture reacts when you point at them */
-.lively .toy { transition: translate .45s cubic-bezier(.34, 1.7, .5, 1), rotate .45s cubic-bezier(.34, 1.7, .5, 1), scale .45s cubic-bezier(.34, 1.7, .5, 1); }
-@media (hover: hover) { .lively:hover .toy { translate: 0 -.6rem; rotate: 4deg; scale: 1.05; } }
+/* The food moves when you point at it */
+.lively .toy { transition: translate .3s cubic-bezier(.2, .8, .3, 1), rotate .3s cubic-bezier(.2, .8, .3, 1); }
+@media (hover: hover) { .lively:hover .toy { translate: 0 -.6rem; rotate: 4deg; } }
 
 /* Answers open smoothly where the browser supports it */
 @supports (interpolate-size: allow-keywords) {
   details { interpolate-size: allow-keywords; }
-  details::details-content { height: 0; overflow: clip; transition: height .35s ease-out, content-visibility .35s allow-discrete; }
+  details::details-content { height: 0; overflow: clip; transition: height .3s ease-out, content-visibility .3s allow-discrete; }
   details[open]::details-content { height: auto; }
 }
-
-.rise { animation: rise 4s linear forwards; }
-.bob { animation: bob 5s ease-in-out infinite; }
-.jelly { animation: jelly .55s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bob, .jelly, .hop, .pop, .enter { animation: none; }
-  .lively .toy, details::details-content { transition: none; }
-  .lively:hover .toy { translate: none; rotate: none; scale: none; }
+  .bob, .jelly, .land, .enter { animation: none; }
+  .lively .toy, .press, .tear *, details::details-content { transition: none !important; }
+  .lively:hover .toy { translate: none; rotate: none; }
   /* Bubble Pop: bubbles fade in and out in place instead of floating up */
-  @keyframes reveal-rise { from { opacity: 0; translate: 0 3.5rem; scale: .94 1.05; } 60% { opacity: 1; scale: 1.015 .985; } }
-@keyframes reveal-pop { from { opacity: 0; scale: .4; rotate: -25deg; } 50% { opacity: 1; } }
-@keyframes reveal-fan { from { opacity: 0; rotate: 0deg; translate: var(--from, 0) 2rem; } 40% { opacity: 1; } }
-@keyframes reveal-melt { from { transform: scaleY(.12); } 70% { transform: scaleY(1.08); } }
-@keyframes enter { from { translate: 0 1.75rem; scale: .97 1.05; } }
-
-/* Set by ScrollMotion */
-[data-motion="wait"] { opacity: 0; }
-[data-reveal="melt"][data-motion="wait"] { opacity: 1; transform: scaleY(.12); }
-[data-motion="in"] { animation: reveal-rise .75s cubic-bezier(.3, 1.35, .5, 1) var(--wait, 0ms) backwards; }
-[data-reveal="pop"][data-motion="in"], [data-reveal-each="pop"] > [data-motion="in"] { animation-name: reveal-pop; }
-[data-reveal-each="fan"] > [data-motion="in"] { animation-name: reveal-fan; animation-duration: .9s; }
-[data-reveal="melt"] { transform-origin: top; }
-[data-reveal="melt"][data-motion="in"] { animation: reveal-melt 1.8s cubic-bezier(.35, .1, .25, 1) backwards; }
-@media print { [data-motion="wait"] { opacity: 1; } }
-
-/* First thing on the page: moves in but is never invisible, so it doesn't delay reading */
-.enter { animation: enter .7s cubic-bezier(.3, 1.35, .5, 1) backwards; }
-
-/* Cards whose picture reacts when you point at them */
-.lively .toy { transition: translate .45s cubic-bezier(.34, 1.7, .5, 1), rotate .45s cubic-bezier(.34, 1.7, .5, 1), scale .45s cubic-bezier(.34, 1.7, .5, 1); }
-@media (hover: hover) { .lively:hover .toy { translate: 0 -.6rem; rotate: 4deg; scale: 1.05; } }
-
-/* Answers open smoothly where the browser supports it */
-@supports (interpolate-size: allow-keywords) {
-  details { interpolate-size: allow-keywords; }
-  details::details-content { height: 0; overflow: clip; transition: height .35s ease-out, content-visibility .35s allow-discrete; }
-  details[open]::details-content { height: auto; }
-}
-
-.rise { animation-name: appear; top: var(--y); }
-  .clay, .clay-press:hover, .clay-press:active { transition: none; transform: none; }
+  .rise { animation-name: appear; top: var(--y); }
 }

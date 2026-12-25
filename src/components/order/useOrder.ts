@@ -28,8 +28,8 @@ function read(): Counts {
   return counts;
 }
 
-function change(id: Id, by: number) {
-  counts = { ...read(), [id]: clamp(read()[id] + by) };
+function save(next: Counts) {
+  counts = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(counts));
   } catch {
@@ -38,6 +38,10 @@ function change(id: Id, by: number) {
   listeners.forEach((l) => l());
 }
 
+const change = (id: Id, by: number) => save({ ...read(), [id]: clamp(read()[id] + by) });
+/** Put the same number of every flavour in the box */
+const fill = (each: number) => save(Object.fromEntries(products.map((p) => [p.id, clamp(each)])) as Counts);
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => void listeners.delete(listener);
@@ -45,5 +49,5 @@ function subscribe(listener: () => void) {
 
 export function useOrder() {
   const current = useSyncExternalStore(subscribe, read, () => empty);
-  return { counts: current, total: Object.values(current).reduce((a, b) => a + b, 0), change };
+  return { counts: current, total: Object.values(current).reduce((a, b) => a + b, 0), change, fill };
 }
