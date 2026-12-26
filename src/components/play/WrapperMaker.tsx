@@ -123,7 +123,7 @@ function Choice({ label, children }: { label: string; children: React.ReactNode 
   return (
     <fieldset className="min-w-0">
       <legend className="mb-3 font-display text-2xl leading-none">{label}</legend>
-      <div className="flex flex-wrap gap-2.5">{children}</div>
+      <div className="flex flex-wrap gap-x-2.5 gap-y-4">{children}</div>
     </fieldset>
   );
 }
@@ -205,7 +205,7 @@ export default function WrapperMaker() {
   return (
     <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       {/* Stays in view while you choose: beside the choices on large screens, above them on phones */}
-      <div className="sticky top-[4.4rem] z-20 -mx-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 bg-sky-pale px-5 pb-3 pt-6 shadow-[0_10px_10px_-10px_rgb(43_19_10/.35)] lg:top-28 lg:mx-0 lg:block lg:self-start lg:p-0 lg:shadow-none">
+      <div className="sticky top-[4.4rem] z-20 mx-[calc(-1*var(--side))] grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 bg-sky-pale px-(--side) pb-3 pt-6 shadow-[0_10px_10px_-10px_rgb(43_19_10/.35)] lg:top-28 lg:mx-0 lg:block lg:self-start lg:p-0 lg:shadow-none">
         <div className="relative w-[min(38vw,24svh)] lg:mx-auto lg:w-full lg:max-w-[min(26rem,52svh)]">
           <canvas ref={canvas} width={1095} height={1500} role="img" aria-label={`Your wrapper: ${clean ? `${clean}'s` : "My own"} ${design.flavour}, with ${placed.length} ${placed.length === 1 ? "sticker" : "stickers"}`} className="food h-auto w-full font-display" />
           {/* The stickers are painted on the pack; these invisible handles sit on top so they can be dragged, or moved with the arrow keys */}

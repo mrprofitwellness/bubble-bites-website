@@ -1,12 +1,12 @@
 import Image from "next/image";
 
 /** Opening for the inner pages, split into two colours like the wrapper */
-export default function PageHero({ title, intro, image, top, bottom, children }: { title: string; intro: string; image?: string; top: string; bottom: string; children?: React.ReactNode }) {
+export default function PageHero({ title, about, intro, image, top, bottom, children }: { title: string; about?: string; intro: string; image?: string; top: string; bottom: string; children?: React.ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden" style={{ backgroundColor: bottom }}>
-      <div className="mx-auto grid max-w-[82.5rem] px-5 md:grid-cols-[1.5fr_1fr] md:gap-x-10">
+      <div className="edge grid md:grid-cols-[1.5fr_1fr] md:gap-x-10">
         <h1 className="enter relative self-end pb-8 pt-32 text-[clamp(3.1rem,7.4vw,6.5rem)] leading-[.92] text-milk md:pt-44">
-          {title}
+          {title}{about && <span className="mt-4 block text-2xl leading-tight sm:text-3xl">{" "}{about}</span>}
           <span className="absolute -inset-x-[100vw] -top-[40rem] bottom-0 -z-10" style={{ backgroundColor: top }} aria-hidden />
         </h1>
         <div className="pb-12 pt-7 md:col-start-1 md:pb-16">

@@ -37,7 +37,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 bg-milk">
       {/* The bottom edge is cut like a wrapper */}
       <span className="absolute inset-x-0 top-[calc(100%-1px)] h-[calc(var(--tooth)/2)] bg-[conic-gradient(from_-45deg_at_50%_100%,var(--milk)_90deg,transparent_0)] bg-[length:var(--tooth)_100%] bg-[position:50%_0]" aria-hidden />
-      <nav aria-label="Main" className="relative mx-auto max-w-[82.5rem] px-5 py-2">
+      <nav aria-label="Main" className="relative edge py-2">
         <div className="flex items-center justify-between gap-2">
           <Link href="/" onClick={() => setOpen(false)} className="flex min-h-12 items-center">
             {/* Taller than the bar on purpose: the negative margin stops it stretching the bar.

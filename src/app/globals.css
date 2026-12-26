@@ -68,11 +68,15 @@
   /* One spacing system for every page.
      --gap: the space between two sections. Each section carries half above and half below.
      --head: from a section heading to its content. */
-  :root { --gap: clamp(5rem, 9vw, 8rem); --head: clamp(2.25rem, 4vw, 3.5rem); --tooth: clamp(18px, 2vw, 28px); }
-  .section { padding: calc(var(--gap) / 2) 1.25rem; }
+  :root { --gap: clamp(5rem, 9vw, 8rem); --head: clamp(2.25rem, 4vw, 3.5rem); --tooth: clamp(18px, 2vw, 28px);
+    /* --side: space at the left and right edge of the screen, 20px on phones up to 40px */
+    --side: clamp(1.25rem, 4vw, 2.5rem); }
+  /* Same content width as max-w-7xl inside a .section or .band, for areas whose colour runs to the edge */
+  .edge { width: 100%; max-width: calc(80rem + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }
+  .section { padding: calc(var(--gap) / 2) var(--side); }
   /* A full-width band in its own colour needs the whole gap inside it */
-  .band { position: relative; padding: calc(var(--gap) * .8) 1.25rem; background-color: var(--c); }
-  .section-hero { padding: calc(var(--gap) / 2 + 5.5rem) 1.25rem calc(var(--gap) / 2); }
+  .band { position: relative; padding: calc(var(--gap) * .8) var(--side); background-color: var(--c); }
+  .section-hero { padding: calc(var(--gap) / 2 + 5.5rem) var(--side) calc(var(--gap) / 2); }
   .title { font-size: clamp(2.6rem, 5.6vw, 4.75rem); line-height: 1; }
   .title-sm { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; }
   .under-title { margin-top: var(--head); }

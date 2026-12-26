@@ -9,7 +9,7 @@ export default function Faq({ items, openFirst }: { items: { q: string; a: strin
             {f.q}
             <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg bg-sun"><Sign className="size-4 transition-transform duration-300 group-open:rotate-45" /></span>
           </summary>
-          <p className="max-w-prose pb-6 text-lg leading-relaxed">{f.a}</p>
+          <p className="max-w-[36rem] pb-6 text-lg leading-relaxed">{f.a}</p>
         </details>
       ))}
     </div>

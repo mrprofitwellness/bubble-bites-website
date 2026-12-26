@@ -6,7 +6,7 @@ import { products } from "@/data/products";
 export default function FlavorShowcase() {
   return (
     <section id="flavors" className="band crimp !px-0 !pb-0">
-      <h2 className="title mx-auto max-w-[82.5rem] px-5" data-reveal>Three flavours. Expect arguments.</h2>
+      <h2 className="title edge" data-reveal>Three flavours. Expect arguments.</h2>
 
       {/* Three wrappers side by side, edge to edge */}
       <ul className="under-title grid lg:grid-cols-3">

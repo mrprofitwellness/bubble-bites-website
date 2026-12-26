@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = products.find((x) => x.id === slug);
   if (!p) return {};
   return seo({
-    title: `${barName(p)} for Kids, ${p.weight} | Bubble Bites`,
-    description: `${p.tagline}. The ${p.name} Bubble Bites bar is a ${p.weight} dark chocolate bar for kids with 0g sugar. See how it tastes, the ingredients and the full label.`,
+    title: `${barName(p)} for Kids | Bubble Bites`,
+    description: `${p.tagline}. A ${p.weight} Bubble Bites dark chocolate bar for kids with 0g sugar. See the taste, ingredients and full label.`,
     path: `/flavours/${p.id}`,
   });
 }
@@ -40,6 +40,7 @@ export default async function FlavourPage({ params }: Props) {
     "@type": "Product",
     name: `Bubble Bites ${barName(p)}`,
     description: p.description,
+    "@id": `${siteUrl}/flavours/${p.id}#product`,
     image: siteUrl + p.packagingInner,
     url: `${siteUrl}/flavours/${p.id}`,
     category: "Chocolate Bars",
@@ -53,9 +54,9 @@ export default async function FlavourPage({ params }: Props) {
       <JsonLd data={breadcrumb(`${p.name} bar`, `/flavours/${p.id}`)} />
       <JsonLd data={product} />
       <section className="relative isolate overflow-hidden" style={{ backgroundColor: p.bottom }}>
-        <div className="mx-auto grid max-w-[82.5rem] px-5 md:grid-cols-[1.15fr_1fr] md:gap-x-10">
+        <div className="edge grid md:grid-cols-[1.15fr_1fr] md:gap-x-10">
           <h1 className="enter relative self-end pb-8 pt-32 text-[clamp(3.8rem,10vw,9rem)] leading-[.88] text-milk md:pt-48">
-            {p.name}
+            {p.name}{" "}
             <span className="mt-4 block text-2xl leading-tight sm:text-3xl">Sugar-free dark chocolate bar for kids</span>
             <span className="absolute -inset-x-[100vw] inset-y-0 -z-10" style={{ backgroundColor: p.top }} aria-hidden />
           </h1>

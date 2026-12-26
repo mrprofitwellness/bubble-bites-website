@@ -2,15 +2,13 @@ import Link from "next/link";
 import CTA from "@/components/sections/CTA";
 import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
-import { breadcrumb, seo } from "@/lib/seo";
+import { article, breadcrumb, seo } from "@/lib/seo";
 
 const path = "/sugar-free-chocolate-for-kids";
 
-export const metadata = seo({
-  title: "Sugar-Free Chocolate for Kids: A Parent's Guide",
-  description: "Is sugar-free chocolate OK for kids? What maltitol is, how much is sensible, how to read the label and who should ask a doctor first.",
-  path,
-});
+const description = "Is sugar-free chocolate OK for kids? What maltitol is, how much is sensible, how to read the label and who should ask a doctor first.";
+
+export const metadata = seo({ title: "Sugar-Free Chocolate for Kids: A Parent's Guide", description, path });
 
 const link = "font-bold underline underline-offset-4";
 
@@ -25,6 +23,7 @@ export default function GuidePage() {
   return (
     <>
       <JsonLd data={breadcrumb("Sugar-free chocolate for kids", path)} />
+      <JsonLd data={article("Sugar-free chocolate for kids: a parent's guide", description, path)} />
       <PageHero title="Sugar-free chocolate for kids, explained" intro="We make one, so we're not neutral. That's why this guide includes the awkward bits too." image="/images/real/maltitol.webp" top="var(--choc)" bottom="var(--caramel)" />
 
       <article className="section">
@@ -40,6 +39,11 @@ export default function GuidePage() {
               <p className="mt-3">
                 The World Health Organization advises keeping free sugars below 10% of daily energy, and says going down to 5% may help further. That covers sugar added to food, and the sugar in honey, syrups and fruit juice. <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer" className={link}>Read the WHO advice</a>.
               </p>
+            </section>
+            <section>
+              <h2 className="title-sm">Sugar-free or no added sugar?</h2>
+              <p className="mt-3">They sound the same but they aren&apos;t. Sugar-free is about how much sugar is in the finished chocolate. No added sugar only means nobody put extra in, so a bar made with milk, dates or fruit can still have plenty.</p>
+              <p className="mt-4">The quickest way to tell is the total sugar line on the back of the pack. Trust that over the big words on the front.</p>
             </section>
             <section>
               <h2 className="title-sm">What is maltitol?</h2>

@@ -11,7 +11,7 @@ export default function SnackDay() {
   return (
     <section className="band !pt-0 [--c:var(--sky)]">
       {/* The brown section above melts onto this one */}
-      <div className="-mx-5 mb-12 flex justify-center overflow-hidden sm:mb-16">
+      <div className="mx-[calc(-1*var(--side))] mb-12 flex justify-center overflow-hidden sm:mb-16">
         <div className="relative w-[150vw] shrink-0 sm:w-full sm:max-w-[77rem]">
           <span className="absolute left-[20%] right-[15%] top-0 h-[10%] bg-choc" aria-hidden />
           <Image src="/images/real/melt.webp" alt="Two chocolate pieces with smiling faces in a pool of melted chocolate" width={1800} height={385} sizes="(min-width: 1280px) 1232px, 150vw" className="relative h-auto w-full max-w-none" />

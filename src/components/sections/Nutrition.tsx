@@ -42,10 +42,10 @@ export default function Nutrition({ only }: { only?: Product["id"] }) {
         </div>
 
         <div className="slab p-4 text-ink sm:p-8" data-reveal>
-          <table className="w-full border-separate border-spacing-x-0 border-spacing-y-1 text-left text-[.8125rem] tabular-nums sm:text-lg lg:text-base xl:text-lg">
+          <table className="w-full border-separate border-spacing-x-0 border-spacing-y-1 text-left text-[clamp(.75rem,3.6vw,.875rem)] tabular-nums sm:text-lg lg:text-base xl:text-lg">
             <caption className="px-2 pb-3 text-left font-display text-3xl sm:px-4 sm:pb-4 sm:text-4xl">Nutrition facts</caption>
             <thead>
-              <tr className="align-bottom text-[.8125rem] text-ink-soft sm:text-base">
+              <tr className="align-bottom text-[clamp(.75rem,3.6vw,.875rem)] text-ink-soft sm:text-base">
                 <th scope="col" className="pb-1.5 pl-2 font-bold sm:pl-4">Nutrient</th>
                 <th scope="col" className="pb-1.5 text-right font-bold sm:pr-1">Per 15g<span className="max-sm:hidden"> serving</span></th>
                 <th scope="col" className="pb-1.5 text-right font-bold sm:pr-1">Per 100g</th>

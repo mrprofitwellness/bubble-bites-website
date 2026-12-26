@@ -14,8 +14,8 @@ export default function GamesPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Games", "/games")} />
-      <PageHero title="Playtime!" intro="Four quick games for snack breaks, car rides and waiting for dinner. Pick one and go." image="/images/real/mascot.webp" top="var(--teal)" bottom="var(--leaf)" />
-      <div className="section !pb-[var(--gap)] max-sm:!px-4">
+      <PageHero title="Playtime!" about="Free games for kids, no sign-up" intro="Four quick games for snack breaks, car rides and waiting for dinner. Pick one and go." image="/images/real/mascot.webp" top="var(--teal)" bottom="var(--leaf)" />
+      <div className="section !pb-[var(--gap)]">
         <GameRoom />
         <div className="slab mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-between gap-5 p-6 sm:p-8 [--c:#ff9cc2]">
           <div>

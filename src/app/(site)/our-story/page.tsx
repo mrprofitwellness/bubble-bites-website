@@ -21,7 +21,7 @@ export default function OurStoryPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Our story", "/our-story")} />
-      <PageHero title="It started with one more please" intro="Every parent knows the question. Every parent knows the pause before the answer." image="/images/real/mascot.webp" top="var(--berry)" bottom="var(--caramel)" />
+      <PageHero title="It started with one more please" about="The story of Bubble Bites by Mr. Pro-Fit Wellness" intro="Every parent knows the question. Every parent knows the pause before the answer." image="/images/real/mascot.webp" top="var(--berry)" bottom="var(--caramel)" />
 
       <section className="section">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">

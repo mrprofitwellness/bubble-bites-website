@@ -16,7 +16,7 @@ export default function IngredientsPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Ingredients", "/ingredients")} />
-      <PageHero title="What goes into a bar, and why" intro="A 13g bar doesn't have room for much. Here is what we put in it, in words you don't need a chemistry degree for." image="/images/real/shankhpushpi.webp" top="var(--teal)" bottom="var(--caramel)" />
+      <PageHero title="What goes into a bar, and why" about="Bubble Bites ingredients and nutrition" intro="A 13g bar doesn't have room for much. Here is what we put in it, in words you don't need a chemistry degree for." image="/images/real/shankhpushpi.webp" top="var(--teal)" bottom="var(--caramel)" />
 
       <section className="section">
         <div className="mx-auto max-w-7xl space-y-6" data-reveal-each>
@@ -44,7 +44,7 @@ export default function IngredientsPage() {
       <section className="section !pb-[var(--gap)]">
         <div className="mx-auto max-w-7xl">
           <h2 className="title-sm">Where we checked our facts</h2>
-          <ul className="mt-5 max-w-3xl text-lg">
+          <ul className="mt-5 max-w-3xl space-y-2 text-lg">
             {sources.map((s) => (
               <li key={s.href}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center py-1 underline underline-offset-4">{s.label}</a>

@@ -56,9 +56,10 @@ export default function Hero() {
       {/* Top half of the wrapper. On phones it ends behind the pack, on larger screens at a fixed height. */}
       <div className="absolute inset-x-0 top-0 -z-10 h-[62%] transition-colors duration-500 max-lg:hidden" style={{ backgroundColor: p.top }} aria-hidden />
 
-      <div className="mx-auto grid max-w-[82.5rem] px-5 pt-24 lg:h-[clamp(44rem,100svh,58rem)] lg:grid-cols-[1.12fr_1fr_auto] lg:grid-rows-[62%_38%] lg:gap-x-10 lg:pt-0">
-        <h1 className="relative self-end pb-2 text-[clamp(3.4rem,13vw,6.5rem)] sm:max-lg:text-[11vw] lg:text-[min(7.6vw,11.2svh,7.6rem)] leading-[.9] text-milk max-lg:pt-6 lg:pb-10">
-          <span className="enter block">All the chocolate.</span> <span className="enter block [animation-delay:80ms]">None of the sugar.</span>
+      <div className="edge grid pt-24 lg:h-[clamp(44rem,100svh,58rem)] lg:grid-cols-[1.12fr_1fr_auto] lg:grid-rows-[62%_38%] lg:gap-x-10 lg:pt-0">
+        <h1 className="relative self-end pb-2 text-[clamp(3.4rem,13vw,6.5rem)] sm:max-lg:text-[11vw] lg:text-[min(7.4vw,9.2svh,7.6rem)] leading-[.9] text-milk max-lg:pt-6 lg:pb-10">
+          <span className="enter block">All the chocolate.</span> <span className="enter block [animation-delay:80ms]">None of the sugar.</span>{" "}
+          <span className="enter mt-4 block text-2xl leading-tight [animation-delay:120ms] sm:text-3xl lg:text-2xl">Bubble Bites sugar-free chocolate bars for kids</span>
           <span className="absolute -inset-x-[50vw] -top-24 bottom-0 -z-10 transition-colors duration-500 lg:hidden" style={{ backgroundColor: p.top }} aria-hidden />
         </h1>
 

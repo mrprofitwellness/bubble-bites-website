@@ -16,7 +16,7 @@ export default function SnackIdeasPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Snack ideas", "/snack-ideas")} />
-      <PageHero title="Small bar, big ideas" intro="Four things to make with one bar. Kids can do most of it. Grown-ups handle the blender and the knife." image="/images/real/shake.webp" top="var(--tang)" bottom="var(--sun)" />
+      <PageHero title="Small bar, big ideas" about="Easy chocolate snacks for kids" intro="Four things to make with one bar. Kids can do most of it. Grown-ups handle the blender and the knife." image="/images/real/shake.webp" top="var(--tang)" bottom="var(--sun)" />
       <section className="section">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2" data-reveal-each>
           {ideas.map((r) => (

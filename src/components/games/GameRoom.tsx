@@ -35,7 +35,7 @@ export default function GameRoom() {
             style={{ "--c": g.slab } as React.CSSProperties}
           >
             <Image src={`/images/real/${g.image}.webp`} alt="" width={400} height={400} sizes="128px" className="size-20 object-contain sm:size-32" />
-            <span className="mt-1 text-lg font-bold leading-tight sm:text-3xl">{g.name}</span>
+            <span className="mt-1 text-lg font-bold leading-tight sm:text-2xl lg:text-3xl">{g.name}</span>
             <span className="text-base max-sm:hidden">{g.hint}</span>
           </button>
         ))}

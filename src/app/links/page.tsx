@@ -5,6 +5,7 @@ import { brandInfo, products } from "@/data/products";
 export const metadata: Metadata = {
   title: "Links | Bubble Bites",
   description: "All Bubble Bites links in one place. Flavours, nutrition and contact.",
+  robots: { index: false, follow: true }, // for social bios; the home page should be the one in search
   alternates: { canonical: "https://bubblebiteskids.com/links" },
 };
 
