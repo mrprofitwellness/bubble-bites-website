@@ -6,7 +6,7 @@ export default function BrandStory() {
   return (
     <section id="story" className="band crimp [--c:var(--tang)]">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-        <div data-reveal-each="fan" className="relative flex justify-center">
+        <div data-reveal-each="fan" className="relative flex justify-center max-lg:pt-8">
           {products.map((p, i) => (
             <Image
               key={p.id}

@@ -47,7 +47,7 @@ export default function WhichBar() {
           </div>
         </div>
 
-        <div className="slab relative isolate flex min-h-[29rem] flex-col overflow-hidden p-5 sm:min-h-[31rem] sm:p-9">
+        <div className="slab relative isolate flex min-h-[25rem] flex-col overflow-hidden p-5 sm:min-h-[31rem] sm:p-9">
           {question ? (
             <div key={picks.length} className="enter flex flex-1 flex-col">
               <p className="font-semibold text-ink-soft">Question {picks.length + 1} of {questions.length}</p>

@@ -20,7 +20,7 @@ export default function Inside() {
           {inside.map((x) => (
             <li key={x.name} className="lively text-center">
               <Image src={`/images/real/${x.image}.webp`} alt="" width={640} height={640} sizes="(min-width: 1024px) 230px, 42vw" className="toy food mx-auto h-auto w-full max-w-56" />
-              <h3 className="mt-4 text-2xl leading-tight sm:text-3xl">{x.name}</h3>
+              <h3 className="mt-4 text-2xl leading-tight max-[350px]:text-xl sm:text-3xl">{x.name}</h3>
               <p className="mx-auto mt-2 max-w-60 text-base leading-relaxed sm:text-lg">{x.text}</p>
             </li>
           ))}

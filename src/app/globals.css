@@ -140,6 +140,67 @@
 /* First thing on the page: moves in but is never invisible, so it doesn't delay reading */
 .enter { animation: enter .55s cubic-bezier(.2, .8, .3, 1) backwards; }
 
+/* Opening a wrapper. One clock of 2.3s starts when the top has been cut off:
+   the mouth opens, two pulls, the bar jumps clear, flips over and lands in front of the empty pack.
+   lib/sounds (slideOut) follows the same times. Percentages are of the moving element itself. */
+@keyframes slide-out {
+  0%, 13% { transform: translate(-8.8%, -10.4%); z-index: 1; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  27% { transform: translate(-8.8%, -30%) rotate(-1.5deg); }
+  33% { transform: translate(-8.8%, -28%); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  47% { transform: translate(-8.8%, -50%) rotate(1.5deg); }
+  53% { transform: translate(-8.8%, -48%); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  69% { transform: translate(-8.8%, -80%); z-index: 1; }
+  70% { transform: translate(-8.8%, -80%); z-index: 4; }
+  76% { transform: translate(-6%, -79%); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  90% { transform: none; animation-timing-function: ease-out; }
+  94% { transform: scale(1.07, .92); }
+  100% { transform: none; z-index: 4; }
+}
+@keyframes choc-flip { 0%, 69% { transform: none; } 75%, 100% { transform: scaleX(0); } }
+@keyframes friend-flip { 0%, 75% { transform: scaleX(0); } 81% { transform: scaleX(1.08); } 85% { transform: none; } }
+@keyframes pack-empty {
+  0% { transform: none; }
+  7% { transform: scale(.965, 1.01); }
+  13%, 15% { transform: none; }
+  24% { transform: translateY(1.2%) rotate(.8deg); }
+  33% { transform: none; }
+  44% { transform: translateY(1.2%) rotate(-.8deg); }
+  53% { transform: none; }
+  62% { transform: translateY(1.5%) scale(1.02, .98); }
+  70% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  88% { transform: translate(-17%, 1%) rotate(-12deg); }
+}
+@keyframes ready { 0%, 40%, 100% { --blade: 14deg; } 20%, 60% { --blade: 3deg; } }
+@property --blade { syntax: "<angle>"; inherits: true; initial-value: 14deg; }
+
+.foil {
+  background: linear-gradient(90deg, rgb(43 19 10 / .5), transparent 14% 86%, rgb(43 19 10 / .5)), linear-gradient(#c5ced2 6%, #7f8b91 11%, #59636a 30%);
+  mask: url(/images/real/pack-shape.webp) 0 0 / 100% 100%;
+}
+.foil-lip { background: #edf2f4; }
+.wrapper-pack { transform-origin: 50% 100%; }
+.wrapper-pack .foil, .wrapper-front { transition: clip-path .35s ease-out; }
+.wrapper-bar { transform-origin: 50% 100%; z-index: 4; }
+.wrapper-choc { transform: scaleX(0); }
+.wrapper-scissors { left: calc(var(--cut, 0) * 100% - 21%); translate: 0 -50%; animation: ready .9s .7s 2; }
+.wrapper-scissors .blade { rotate: calc(var(--side) * var(--blade)); transform-origin: 72px 40px; }
+.wrapper-line { clip-path: inset(-3px 0 -3px calc(var(--cut, 0) * 100%)); }
+.wrapper-tools { transition: opacity .25s; }
+.wrapper-label { transition: opacity .2s; }
+.wrapper[data-cutting] :is(.wrapper-strip, .wrapper-label) { opacity: 0; }
+.wrapper[data-cutting] .wrapper-scissors { animation: none; }
+.wrapper[data-stage="shut"] :is(.foil, .wrapper-bar) { visibility: hidden; }
+.wrapper:not([data-stage="shut"]) {
+  .wrapper-tools { opacity: 0; }
+  .wrapper-pack { transform: translate(-17%, 1%) rotate(-12deg); }
+}
+.wrapper[data-stage="opening"] {
+  .wrapper-bar { animation: slide-out 2.3s linear; }
+  .wrapper-choc { animation: choc-flip 2.3s ease-in; }
+  .wrapper-friend { animation: friend-flip 2.3s ease-out; }
+  .wrapper-pack { animation: pack-empty 2.3s ease-in-out; }
+}
+
 /* Set by ScrollMotion */
 [data-motion="wait"] { opacity: 0; }
 [data-motion="in"] { animation: reveal-rise .6s cubic-bezier(.2, .8, .3, 1) var(--wait, 0ms) backwards; }
@@ -160,8 +221,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bob, .jelly, .land, .enter { animation: none; }
-  .lively .toy, .press, .tear *, details::details-content { transition: none !important; }
+  .bob, .jelly, .land, .enter, .wrapper * { animation: none !important; }
+  .lively .toy, .press, .wrapper *, details::details-content { transition: none !important; }
   .lively:hover .toy { translate: none; rotate: none; }
   /* Bubble Pop: bubbles fade in and out in place instead of floating up */
   .rise { animation-name: appear; top: var(--y); }

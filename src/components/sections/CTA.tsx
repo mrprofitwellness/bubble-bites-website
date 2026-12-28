@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { brandInfo, products } from "@/data/products";
 import Sign from "@/components/ui/Sign";
+import { pop, wakeSound } from "@/lib/sounds";
 import { useOrder } from "@/components/order/useOrder";
 
 const TRAY = 12;
@@ -21,7 +22,7 @@ export default function CTA() {
 
   return (
     <section id="contact" className="band crimp [--c:var(--sky)]">
-      <div className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
+      <div className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <h2 className="title">Build your box</h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed sm:text-xl">
@@ -30,20 +31,20 @@ export default function CTA() {
 
           <div role="group" aria-label="Ready-made mixes" className="mt-7 flex flex-wrap gap-3">
             {mixes.map(([label, each]) => (
-              <button key={label} type="button" aria-pressed={products.every((p) => counts[p.id] === each)} onClick={() => fill(each)} className="slab slab-sm press min-h-12 px-4 font-display text-lg leading-none aria-pressed:[--c:var(--sun)]">{label}</button>
+              <button key={label} type="button" aria-pressed={products.every((p) => counts[p.id] === each)} onClick={() => { wakeSound(); pop(); fill(each); }} className="slab slab-sm press min-h-12 px-4 font-display text-lg leading-none aria-pressed:[--c:var(--sun)]">{label}</button>
             ))}
           </div>
 
           <ul className="mt-6 space-y-4">
             {products.map((p) => (
-              <li key={p.id} className="slab slab-sm flex items-center gap-2 py-2.5 pl-3 pr-3 sm:gap-3">
+              <li key={p.id} className="slab slab-sm flex items-center gap-2 py-2.5 pl-3 pr-3 max-[350px]:gap-1 max-[350px]:px-2 sm:gap-3">
                 <Image src={p.packagingInner} alt="" width={730} height={1000} sizes="44px" className="h-auto w-11" />
                 <span className="flex-1 font-display text-lg font-semibold leading-tight">{p.name}</span>
                 <button type="button" onClick={() => change(p.id, -1)} aria-disabled={counts[p.id] === 0} aria-label={`Remove one ${p.name}`} className="slab slab-sm press grid size-12 shrink-0 place-items-center !rounded-xl [--c:var(--sky-soft)] aria-disabled:opacity-50">
                   <Sign minus />
                 </button>
-                <span className="w-8 shrink-0 text-center font-display text-2xl font-bold tabular-nums">{counts[p.id]}</span>
-                <button type="button" onClick={() => change(p.id, 1)} aria-label={`Add one ${p.name}`} className="slab slab-sm press grid size-12 shrink-0 place-items-center !rounded-xl font-display text-2xl font-bold [--c:var(--sun)]">
+                <span className="w-8 shrink-0 text-center max-[350px]:w-6 font-display text-2xl font-bold tabular-nums">{counts[p.id]}</span>
+                <button type="button" onClick={() => { wakeSound(); pop(); change(p.id, 1); }} aria-label={`Add one ${p.name}`} className="slab slab-sm press grid size-12 shrink-0 place-items-center !rounded-xl font-display text-2xl font-bold [--c:var(--sun)]">
                   <Sign />
                 </button>
               </li>

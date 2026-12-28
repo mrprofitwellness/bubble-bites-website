@@ -59,7 +59,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-1">
-            <Link href="/#contact" onClick={() => setOpen(false)} className="slab slab-sm press btn whitespace-nowrap !min-h-11 !px-4 !text-lg [--c:var(--sun)]">
+            <Link data-box href="/#contact" onClick={() => setOpen(false)} className="slab slab-sm press btn whitespace-nowrap !min-h-11 !px-4 !text-lg [--c:var(--sun)]">
               <span key={total} className={total ? "jelly" : ""}>{box}</span>
             </Link>
             <button

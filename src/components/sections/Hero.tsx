@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/data/products";
 import { useFound } from "@/components/play/useFound";
-import Wrapper from "./Wrapper";
+import Wrapper, { type Stage } from "./Wrapper";
 
 const SLIDE_MS = 3500;
 
@@ -19,11 +19,12 @@ function onMotionChange(listener: () => void) {
 export default function Hero() {
   const [active, setActive] = useState(0);
   const [moved, setMoved] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [stage, setStage] = useState<Stage>("shut");
+  const open = stage !== "shut";
   const p = products[active];
   const { found, find } = useFound();
 
-  // Flavours change by themselves until the visitor picks one, tears the wrapper or presses pause.
+  // Flavours change by themselves until the visitor picks one, cuts the wrapper or presses pause.
   // Visitors who ask their device for less motion start paused.
   const lessMotion = useSyncExternalStore(onMotionChange, () => window.matchMedia(motionQuery).matches, () => false);
   const [choice, setChoice] = useState<boolean | null>(null);
@@ -43,16 +44,18 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, [playing]);
 
-  const tear = (next: boolean) => {
-    setOpen(next);
-    if (next) find(p.id);
-    setChoice(false);
-    // The tear button goes away once the pack is open, so keyboard focus moves to the close button
-    if (next) toggle.current?.focus({ preventScroll: true });
+  const cut = () => {
+    setStage("opening");
+    // The cut button goes away once the pack is open, so keyboard focus moves to the close button
+    toggle.current?.focus({ preventScroll: true });
+  };
+  const landed = () => {
+    setStage("open");
+    find(p.id);
   };
 
   return (
-    <section ref={section} id="home" className="relative isolate overflow-hidden transition-colors duration-500" style={{ backgroundColor: p.bottom }}>
+    <section ref={section} id="home" className="relative isolate overflow-clip transition-colors duration-500" style={{ backgroundColor: p.bottom }}>
       {/* Top half of the wrapper. On phones it ends behind the pack, on larger screens at a fixed height. */}
       <div className="absolute inset-x-0 top-0 -z-10 h-[62%] transition-colors duration-500 max-lg:hidden" style={{ backgroundColor: p.top }} aria-hidden />
 
@@ -70,7 +73,7 @@ export default function Hero() {
             onPointerEnter={(e) => { hovering.current = e.pointerType === "mouse"; }}
             onPointerLeave={() => { hovering.current = false; }}
           >
-            <Wrapper product={p} open={open} setOpen={tear} landing={moved} />
+            <Wrapper product={p} packs={products} stage={stage} onStart={() => setChoice(false)} onCut={cut} onLanded={landed} landing={moved} />
             <Image key={`l-${p.id}`} src={p.photo} alt="" width={640} height={640} sizes="200px" className={`food absolute -bottom-[7%] -left-[46%] h-auto w-[56%] ${moved ? "jelly" : ""}`} loading="eager" />
             <Image key={`r-${p.id}`} src="/images/real/cocoa.webp" alt="" width={640} height={640} sizes="160px" className={`food absolute -bottom-[6%] -right-[42%] h-auto w-[50%] ${moved ? "jelly" : ""}`} loading="eager" />
           </div>
@@ -97,7 +100,7 @@ export default function Hero() {
                   setActive(i);
                   setMoved(true);
                   setChoice(false);
-                  setOpen(false);
+                  setStage("shut");
                 }}
                 className="slab slab-sm press flex flex-col items-center gap-2 px-2 pb-3 pt-3 font-display text-base leading-tight outline-offset-4 lg:w-36 lg:text-lg aria-pressed:[--c:var(--sun)]"
               >
@@ -111,10 +114,10 @@ export default function Hero() {
             ))}
           </div>
           <p role="status" className="mt-4 text-center font-display text-lg leading-tight empty:hidden lg:max-w-36">
-            {open && (found.length === products.length ? <>You found all three! <Link href="/make-a-wrapper" className="underline underline-offset-4">Make your own wrapper</Link></> : `It's ${p.character.name}! ${found.length} of ${products.length} found`)}
+            {stage === "open" && (found.length === products.length ? <>You found all three! <Link href="/make-a-wrapper" className="underline underline-offset-4">Make your own wrapper</Link></> : `It's ${p.character.name}! ${found.length} of ${products.length} found`)}
           </p>
           <div className="mt-2 flex justify-center lg:flex-col">
-            <button ref={toggle} type="button" onClick={() => (open ? tear(false) : setChoice(!playing))} className="flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 font-semibold lg:w-36">
+            <button ref={toggle} type="button" onClick={() => (open ? setStage("shut") : setChoice(!playing))} className="flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 font-semibold lg:w-36">
               <svg viewBox="0 0 16 16" className="size-3.5 fill-current" aria-hidden>
                 <path d={open ? "M3 3l10 10M13 3 3 13" : playing ? "M3 2h4v12H3zM9 2h4v12H9z" : "M4 2l10 6-10 6z"} className={open ? "stroke-current [stroke-width:3]" : ""} />
               </svg>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToBox from "@/components/order/AddToBox";
+import OpenMe from "@/components/play/OpenMe";
 import Nutrition from "@/components/sections/Nutrition";
 import JsonLd from "@/components/ui/JsonLd";
 import { flavourNotes } from "@/data/content";
@@ -53,7 +54,7 @@ export default async function FlavourPage({ params }: Props) {
     <>
       <JsonLd data={breadcrumb(`${p.name} bar`, `/flavours/${p.id}`)} />
       <JsonLd data={product} />
-      <section className="relative isolate overflow-hidden" style={{ backgroundColor: p.bottom }}>
+      <section data-pack-area className="relative isolate overflow-clip" style={{ backgroundColor: p.bottom }}>
         <div className="edge grid md:grid-cols-[1.15fr_1fr] md:gap-x-10">
           <h1 className="enter relative self-end pb-8 pt-32 text-[clamp(3.8rem,10vw,9rem)] leading-[.88] text-milk md:pt-48">
             {p.name}{" "}
@@ -73,9 +74,9 @@ export default async function FlavourPage({ params }: Props) {
             </dl>
             <div className="mt-6 max-w-xs"><AddToBox product={{ id: p.id, name: p.name }} /></div>
           </div>
-          <div className="relative mx-auto w-60 max-md:mb-16 md:col-start-2 md:row-span-2 md:row-start-1 md:mb-16 md:mt-32 md:w-[min(100%,23rem)] md:self-center">
-            <Image src={p.packagingInner} alt={`${p.name} Bubble Bites bar, ${p.weight}`} width={730} height={1000} sizes="(min-width: 768px) 368px, 240px" className="food h-auto w-full" priority />
-            <Image src={p.photo} alt="" width={640} height={640} sizes="230px" className="food absolute -bottom-[8%] -left-[26%] h-auto w-[60%]" priority />
+          <div className="relative mx-auto mb-24 w-[min(52vw,13rem)] max-md:mt-32 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-56 md:w-[min(68%,18rem)] md:self-center">
+            <OpenMe id={p.id} />
+            <Image src={p.photo} alt="" width={640} height={640} sizes="200px" className="food pointer-events-none absolute -bottom-[7%] -left-[46%] h-auto w-[56%]" priority />
           </div>
         </div>
       </section>

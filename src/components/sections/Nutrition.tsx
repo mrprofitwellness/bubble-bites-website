@@ -5,7 +5,7 @@ function Amount({ value }: { value: string }) {
   const [number, unit] = value.split(" ");
   return (
     <span className="whitespace-nowrap">
-      {number} <span className="inline-block w-[2em] text-left text-ink-soft">{unit}</span>
+      {number} <span className="inline-block w-[2em] max-[350px]:w-[1.8em] text-left text-ink-soft">{unit}</span>
     </span>
   );
 }
@@ -16,7 +16,7 @@ export default function Nutrition({ only }: { only?: Product["id"] }) {
 
   return (
     <section id="nutrition" className="band crimp on-dark text-milk [--c:var(--choc)]">
-      <div className="relative mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[1fr_1.35fr]">
+      <div className="relative mx-auto grid max-w-7xl items-start grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_1.35fr]">
         <div>
           <h2 className="title lg:-mt-[.18em]" data-reveal>The whole label, nothing hidden</h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed">
@@ -41,7 +41,7 @@ export default function Nutrition({ only }: { only?: Product["id"] }) {
           </div>
         </div>
 
-        <div className="slab p-4 text-ink sm:p-8" data-reveal>
+        <div className="slab p-4 text-ink max-[350px]:px-1.5 sm:p-8" data-reveal>
           <table className="w-full border-separate border-spacing-x-0 border-spacing-y-1 text-left text-[clamp(.75rem,3.6vw,.875rem)] tabular-nums sm:text-lg lg:text-base xl:text-lg">
             <caption className="px-2 pb-3 text-left font-display text-3xl sm:px-4 sm:pb-4 sm:text-4xl">Nutrition facts</caption>
             <thead>
