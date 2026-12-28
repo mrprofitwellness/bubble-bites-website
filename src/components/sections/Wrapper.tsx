@@ -9,10 +9,18 @@ import type { Product } from "@/data/products";
 export type Stage = "shut" | "opening" | "open";
 
 const PACK = "(min-width: 1024px) 440px, 70vw";
-const steps = Array.from({ length: 21 }, (_, i) => i / 20);
-/** Everything below the cut. `bow` bends the top edge, so the mouth of the wrapper can open. */
-const below = (bow: number) => `polygon(${steps.map((x) => `${x * 100}% ${(CUT * 100 + bow * Math.sin(Math.PI * x)).toFixed(2)}%`).join(", ")}, 100% 101%, 0 101%)`;
+/** Everything below the cut, while the pack is still flat */
+const below = `inset(${CUT * 100}% 0 0 0)`;
 const strip = `inset(0 0 ${100 - CUT * 100}% 0)`;
+/** What bursts out with the bar. x and y are the resting place, in % of the pack; `fruit` is whatever the flavour tastes of. */
+const burst = [
+  { src: "chunk-2", x: -20, y: -21, w: 44, turn: -8, front: false },
+  { src: "chunk-1", x: 20, y: -43, w: 20, turn: 14, front: false },
+  { src: "fruit", x: 50, y: -46, w: 25, turn: -12, front: false },
+  { src: "chunk-3", x: 86, y: -36, w: 25, turn: 10, front: false },
+  { src: "fruit", x: -34, y: 30, w: 19, turn: 16, front: false },
+  { src: "chunk-1", x: 113, y: 86, w: 15, turn: -30, front: true },
+];
 const pct = (n: number) => `${n * 100}%`;
 
 type Props = {
@@ -57,6 +65,15 @@ export default function Wrapper({ product: p, packs, stage, onStart, onCut, onLa
     hush();
   }, []);
 
+  // Fetch the turning bar once the page is quiet, so it is ready before anybody has cut the pack
+  useEffect(() => {
+    const load = () => {
+      for (const file of ["bar-turn", "chunk-1", "chunk-2", "chunk-3"]) new window.Image().src = `/images/real/${file}.webp`;
+    };
+    const timer = setTimeout(load, 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
   const begin = () => {
     const pack = root.current?.querySelector<HTMLImageElement>(`[data-front="${p.id}"]`);
     if (!root.current || !canvas.current || !pack?.naturalWidth) return null;
@@ -95,31 +112,42 @@ export default function Wrapper({ product: p, packs, stage, onStart, onCut, onLa
 
   return (
     <div ref={root} className="wrapper relative aspect-[730/1000] w-full" data-stage={stage}>
-      <div className={`absolute inset-0 origin-bottom transition-transform duration-500 ease-out ${shut ? "scale-[1.3]" : ""}`}>
+      <div className={`absolute inset-0 origin-bottom transition-transform duration-[800ms] ease-[cubic-bezier(.3,0,.2,1)] ${shut ? "scale-[1.3]" : "lg:in-[#home]:scale-[.95]"}`}>
         <span className="absolute inset-x-[2%] -bottom-[2.5%] h-[7%] rounded-[50%] bg-ink/35 blur-md" aria-hidden />
 
-        {/* The far side of the foil, seen through the open mouth */}
-        <div className="wrapper-pack absolute inset-0" aria-hidden>
-          <span className="foil absolute inset-0" style={{ clipPath: below(shut ? 0 : -3) }} />
-        </div>
+        {!shut && (
+          <>
+            {burst.map((c, i) => (
+              <div key={i} className="wrapper-chunk absolute" style={{ left: pct(c.x / 100), top: pct(c.y / 100), width: pct(c.w / 100), zIndex: c.front ? 5 : 0, "--fx": `${50 - c.x - c.w / 2}cqw`, "--fy": `${(12 - c.y) * 1.37}cqw`, "--turn": `${c.turn}deg`, "--late": `${i * 35}ms` } as React.CSSProperties} aria-hidden>
+                <Image src={c.src === "fruit" ? (p.id === "dark-chocolate" ? "/images/real/cocoa.webp" : p.photo) : `/images/real/${c.src}.webp`} alt="" width={400} height={400} sizes="200px" className="food h-auto w-full" loading="eager" />
+              </div>
+            ))}
+            {/* The far side of the foil, seen through the open mouth */}
+            <div className="wrapper-pack absolute inset-0" aria-hidden>
+              <Image src="/images/real/open-back.webp" alt="" width={730} height={1000} sizes={PACK} className="absolute inset-0 h-full w-full" loading="eager" />
+            </div>
+          </>
+        )}
 
         {/* The bar, and who it turns out to be */}
         <div
-          className="wrapper-bar absolute left-[3%] top-[8%] h-[96%] w-[113.6%]"
+          className="wrapper-bar absolute left-[var(--friend)] top-[8%] h-[96%] w-[113.6%]"
           onAnimationEnd={(e) => e.target === e.currentTarget && onLanded()}
         >
-          <Image src="/images/real/bar.webp" alt="" width={600} height={880} sizes="(min-width: 1024px) 200px, 30vw" className="wrapper-choc absolute left-[26%] top-[19%] h-[62%] w-[48%]" loading="eager" />
+          <Image src="/images/real/bar-front.webp" alt="" width={600} height={880} sizes="(min-width: 1024px) 200px, 30vw" className="wrapper-choc absolute left-[25%] top-[17.5%] h-[65%] w-[50%]" loading="eager" />
+          {/* The same bar turning in the air: 24 pictures side by side, played one after another */}
+          <span className="wrapper-turn absolute left-[25%] top-[17.5%] h-[65%] w-[50%]" />
           <Image src={p.character.image} alt={shut ? "" : `${p.character.name}, a smiling chocolate bar, standing in front of the empty ${p.name} wrapper`} width={900} height={1042} sizes="(min-width: 1024px) 380px, 60vw" className="wrapper-friend food absolute inset-0 h-full w-full" loading="eager" />
         </div>
 
         <div className="wrapper-pack absolute inset-0 z-[2]">
-          <span className="foil foil-lip absolute inset-0" style={{ clipPath: below(shut ? 0 : 2.4) }} aria-hidden />
           {packs.map((f) => (
             <div key={f.id} className={`absolute inset-0 ${f.id === p.id ? (landing ? "land" : "") : "invisible"}`}>
-              <Image data-front={f.id} data-pack={f.id === p.id ? "" : undefined} src={f.packagingInner} alt={`${f.name} Bubble Bites bar, ${f.weight}`} width={730} height={1000} sizes={PACK} style={{ clipPath: below(shut ? 0 : 3.2) }} className="wrapper-front absolute inset-0 h-full w-full" priority={f.id === packs[0].id} loading={f.id === packs[0].id ? undefined : "eager"} />
+              <Image data-front={f.id} data-pack={f.id === p.id ? "" : undefined} src={f.packagingInner} alt={`${f.name} Bubble Bites bar, ${f.weight}`} width={730} height={1000} sizes={PACK} style={{ clipPath: below }} className="wrapper-front absolute inset-0 h-full w-full" priority={f.id === packs[0].id} loading={f.id === packs[0].id ? undefined : "eager"} />
               {shut && <Image src={f.packagingInner} alt="" width={730} height={1000} sizes={PACK} loading="eager" style={{ clipPath: strip }} className="wrapper-strip absolute inset-0 h-full w-full" />}
             </div>
           ))}
+          {!shut && <Image src={`/images/real/opened-${p.id}.webp`} alt="" width={730} height={1000} sizes={PACK} className="absolute inset-0 h-full w-full" loading="eager" />}
         </div>
 
         {shut && (
@@ -163,13 +191,12 @@ export default function Wrapper({ product: p, packs, stage, onStart, onCut, onLa
               pulled.current = null;
             }}
           >
-            <span className="wrapper-label absolute left-[57.6%] top-[8%] -translate-x-1/2 whitespace-nowrap rounded-lg bg-milk px-2.5 py-1.5 font-display text-[.8rem] leading-none text-ink sm:text-sm">Cut here to open</span>
+            <span className="wrapper-label absolute bottom-[56%] left-[57.6%] -translate-x-1/2 whitespace-nowrap rounded-lg bg-milk px-2.5 py-1.5 font-display text-[.8rem] leading-none text-ink sm:text-sm">Cut here to open</span>
           </button>
         )}
 
-        {/* The line to cut along, and the scissors that do it */}
+        {/* The scissors, waiting where the cut starts */}
         <div className="wrapper-tools pointer-events-none absolute inset-x-0 z-[7] h-0" style={{ top: pct(CUT) }} aria-hidden>
-          <span className="wrapper-line absolute inset-x-0 -top-px border-t-[2.5px] border-dashed border-milk" />
           <svg viewBox="0 0 120 80" key={p.id} className="wrapper-scissors absolute w-[24%] overflow-visible">
             {[1, -1].map((side) => (
               <g key={side} className="blade" style={{ "--side": side } as React.CSSProperties}>
@@ -191,8 +218,11 @@ export default function Wrapper({ product: p, packs, stage, onStart, onCut, onLa
           aria-hidden
         />
 
+        {/* Loaded ahead of time, so the pack never opens onto nothing */}
+        {shut && ["open-back", `opened-${p.id}`].map((n) => <Image key={n} src={`/images/real/${n}.webp`} alt="" width={730} height={1000} sizes={PACK} className="invisible absolute inset-0 -z-10 h-full w-full" loading="eager" fetchPriority="low" />)}
+
         {stage === "open" && (
-          <p className="jelly slab slab-sm absolute bottom-[97%] left-[62%] z-[6] whitespace-nowrap px-3.5 py-2.5 font-display text-lg leading-none after:absolute after:-bottom-2 after:left-5 after:border-x-8 after:border-t-[10px] after:border-x-transparent after:border-t-milk sm:text-xl" aria-hidden>
+          <p className="jelly slab slab-sm absolute bottom-[95%] left-[calc(var(--friend)+52%)] z-[6] max-sm:left-auto max-sm:right-[-42%] lg:left-auto lg:right-[-21%] whitespace-nowrap px-4 py-3 font-display text-xl leading-none after:absolute after:-bottom-2 after:left-5 after:border-x-8 after:border-t-[10px] after:border-x-transparent after:border-t-milk lg:text-2xl" aria-hidden>
             Hi, I&apos;m {p.character.name}!
           </p>
         )}

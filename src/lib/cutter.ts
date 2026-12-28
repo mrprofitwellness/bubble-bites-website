@@ -40,8 +40,8 @@ export function createCutter({ root, canvas, pack, colours, onSnip, onDone }: Op
     const sy = pack.naturalHeight / h;
     const slice = (from: number, width: number) => {
       ctx.drawImage(pack, from * sx, 0, Math.max(1, width * sx), cutY * sy, 0, -cutY, width + 0.7, cutY);
-      // The foil inside shows along the cut
-      ctx.fillStyle = "#e9eef0";
+      // A shaded edge along the cut
+      ctx.fillStyle = "rgb(0 0 0 / .28)";
       ctx.fillRect(0, -1.4, width + 0.7, 1.4);
     };
 
@@ -107,7 +107,7 @@ export function createCutter({ root, canvas, pack, colours, onSnip, onDone }: Op
     const done = Math.floor(at * SNIPS + 0.5);
     if (done > snips) {
       onSnip();
-      scatter(2, at * w, cutY, 0.5, ["#e9eef0", ...colours], 0.03);
+      scatter(2, at * w, cutY, 0.5, ["#ffcf24", ...colours], 0.026);
     }
     snips = Math.max(snips, done);
   };
@@ -161,7 +161,7 @@ export function createCutter({ root, canvas, pack, colours, onSnip, onDone }: Op
         const since = s - cutAt;
         if (!crumbled && since > 1.5) {
           crumbled = true;
-          scatter(14, w * 0.5, cutY, 1.1, ["#4a2316", "#6d3a25", "#2c130b"], 0.035);
+          scatter(16, w * 0.5, cutY, 1.5, ["#4a2316", "#6d3a25", "#2c130b"], 0.028);
         }
         draw(since, dt);
         return !crumbled || bits.length > 0;
