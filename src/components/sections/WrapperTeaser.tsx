@@ -9,7 +9,7 @@ const made = [
 
 export default function WrapperTeaser() {
   return (
-    <section className="band crimp overflow-x-clip [--c:var(--leaf)]">
+    <section className="band crimp overflow-x-clip [--c:var(--caramel)]">
       <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-14 lg:grid-cols-[1.15fr_1fr]">
         <div data-reveal-each="fan" className="flex justify-center px-3 pt-5 max-lg:order-2">
           {made.map((m) => (

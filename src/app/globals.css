@@ -91,8 +91,9 @@
   .crimp { --c: var(--milk); }
   .crimp::before, .crimp::after { content: ""; position: absolute; inset-inline: 0; pointer-events: none; }
   .crimp::before {
-    bottom: calc(100% - 1px); height: calc(var(--tooth) / 2);
-    background: conic-gradient(from 135deg at 50% 0, var(--c) 90deg, transparent 0) 50% 0 / var(--tooth) 100%;
+    /* 2px of spare room past the tips, half of it cut off: browsers smear the edge row into a thin straight line there */
+    bottom: calc(100% - 1px); height: calc(var(--tooth) / 2 + 2px); clip-path: inset(1px 0 0);
+    background: conic-gradient(from 135deg at 50% 2px, var(--c) 90deg, transparent 0) 50% 0 / var(--tooth) 100% repeat-x;
   }
   .crimp::after {
     top: 6px; height: 27px;
@@ -197,7 +198,7 @@
 .wrapper-bar { transform-origin: 50% 100%; z-index: 4; }
 .wrapper-choc { opacity: 0; }
 .wrapper-turn { opacity: 0; }
-:is(.wrapper[data-cutting], .wrapper[data-stage="opening"]) .wrapper-turn { background: url(/images/real/bar-turn.webp) 0 0 / 2400% 100%; }
+:is(.wrapper[data-cutting], .wrapper[data-stage="opening"]) .wrapper-turn { background: url(/images/real/bar-spin.webp) 0 0 / 2400% 100%; }
 .wrapper-scissors { left: calc(var(--cut, 0) * 100% - 21%); translate: 0 -50%; animation: ready .9s .7s 2; }
 .wrapper-scissors .blade { rotate: calc(var(--side) * var(--blade)); transform-origin: 72px 40px; }
 .wrapper-tools { transition: opacity .25s; }

@@ -33,7 +33,7 @@ export default function WhichBar() {
   };
 
   return (
-    <section className="band crimp [--c:var(--sun)]">
+    <section className="band crimp [--c:var(--leaf)]">
       <div className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <h2 className="title" data-reveal>Which bar are you?</h2>

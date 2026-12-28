@@ -9,7 +9,7 @@ const day = [
 
 export default function SnackDay() {
   return (
-    <section className="band !pt-0 [--c:var(--sky)]">
+    <section className="band !pt-0 [--c:var(--sky-pale)]">
       {/* The brown section above melts onto this one */}
       <div className="mx-[calc(-1*var(--side))] mb-12 flex justify-center overflow-hidden sm:mb-16">
         <div className="relative w-[150vw] shrink-0 sm:w-full sm:max-w-[77rem]">

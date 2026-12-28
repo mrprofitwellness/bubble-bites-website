@@ -60,14 +60,14 @@ export default function Hero() {
       <div className="absolute inset-x-0 top-0 -z-10 h-[62%] transition-colors duration-500 max-lg:hidden" style={{ backgroundColor: p.top }} aria-hidden />
 
       {/* A poster: the pack stands in the middle, the headline runs past it on both sides */}
-      <div className="edge grid pt-24 [--w:clamp(8.25rem,(100svh-17rem)*.48,min(52vw,18rem))] flat:[--w:clamp(8.25rem,(100svh-6rem)*.48,26vw)] lg:[--w:min(23vw,38svh,20rem)] flat:grid-cols-[1.25fr_1fr] flat:grid-rows-[auto_auto_1fr] flat:gap-x-8 flat:pt-20 lg:[--h:clamp(42rem,100svh,60rem)] lg:h-[var(--h)] lg:grid-cols-[1fr_minmax(0,24rem)_1fr] lg:grid-rows-[62%_38%] lg:gap-x-6 xl:grid-cols-[1fr_minmax(0,29rem)_1fr] xl:gap-x-8 lg:pt-0">
+      <div className="edge grid pt-24 [--w:clamp(8.25rem,(100svh-19rem)*.48,min(52vw,18rem))] flat:[--w:clamp(8.25rem,(100svh-6rem)*.48,26vw)] lg:[--w:min(23vw,38svh,20rem)] flat:grid-cols-[1.25fr_1fr] flat:grid-rows-[auto_auto_1fr] flat:gap-x-8 flat:pt-20 lg:[--h:clamp(42rem,100svh,60rem)] lg:h-[var(--h)] lg:grid-cols-[1fr_minmax(0,24rem)_1fr] lg:grid-rows-[62%_38%] lg:gap-x-6 xl:grid-cols-[1fr_minmax(0,29rem)_1fr] xl:gap-x-8 lg:pt-0">
         <h1 className="relative text-[11vw] leading-[.95] text-milk max-lg:pt-2 max-lg:text-center flat:flex flat:h-[calc(var(--w)*1.253)] flat:flex-col flat:justify-end flat:pb-5 flat:pt-0 flat:text-left flat:text-[5.4vw] lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:grid lg:grid-cols-subgrid lg:self-end lg:pb-12 lg:text-[min(5.8vw,11svh,5.4rem)]">
           <span className="enter block">
             All the <span className="lg:whitespace-nowrap">chocolate.</span>
             <span className="mt-5 block text-xl leading-tight max-lg:hidden xl:text-2xl" aria-hidden>Bubble Bites sugar-free chocolate bars for kids</span>
           </span>{" "}
           <span className="enter block [animation-delay:80ms] lg:col-start-3">None of <span className="lg:block lg:whitespace-nowrap">the sugar.</span></span>{" "}
-          <span className="enter mt-2 block text-[max(.95rem,4.25vw)] leading-tight [animation-delay:120ms] flat:text-lg lg:sr-only">Bubble Bites sugar-free chocolate bars for kids</span>
+          <span className="enter mt-2 block text-balance text-[clamp(1.25rem,5.4vw,1.9rem)] leading-tight [animation-delay:120ms] flat:text-lg lg:sr-only">Bubble Bites sugar-free chocolate bars for kids</span>
           <span className="absolute -inset-x-[50vw] -top-24 -bottom-px -z-10 transition-colors duration-500 lg:hidden" style={{ backgroundColor: p.top }} aria-hidden />
         </h1>
 

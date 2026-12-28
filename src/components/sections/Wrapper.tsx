@@ -14,12 +14,12 @@ const below = `inset(${CUT * 100}% 0 0 0)`;
 const strip = `inset(0 0 ${100 - CUT * 100}% 0)`;
 /** What bursts out with the bar. x and y are the resting place, in % of the pack; `fruit` is whatever the flavour tastes of. */
 const burst = [
-  { src: "chunk-2", x: -20, y: -21, w: 44, turn: -8, front: false },
-  { src: "chunk-1", x: 20, y: -43, w: 20, turn: 14, front: false },
+  { src: "piece-2", x: -20, y: -21, w: 44, turn: -8, front: false },
+  { src: "piece-1", x: 20, y: -43, w: 20, turn: 14, front: false },
   { src: "fruit", x: 50, y: -46, w: 25, turn: -12, front: false },
-  { src: "chunk-3", x: 86, y: -36, w: 25, turn: 10, front: false },
+  { src: "piece-3", x: 86, y: -36, w: 25, turn: 10, front: false },
   { src: "fruit", x: -34, y: 30, w: 19, turn: 16, front: false },
-  { src: "chunk-1", x: 113, y: 86, w: 15, turn: -30, front: true },
+  { src: "piece-1", x: 113, y: 86, w: 15, turn: -30, front: true },
 ];
 const pct = (n: number) => `${n * 100}%`;
 
@@ -68,7 +68,7 @@ export default function Wrapper({ product: p, packs, stage, onStart, onCut, onLa
   // Fetch the turning bar once the page is quiet, so it is ready before anybody has cut the pack
   useEffect(() => {
     const load = () => {
-      for (const file of ["bar-turn", "chunk-1", "chunk-2", "chunk-3"]) new window.Image().src = `/images/real/${file}.webp`;
+      for (const file of ["bar-spin", "piece-1", "piece-2", "piece-3"]) new window.Image().src = `/images/real/${file}.webp`;
     };
     const timer = setTimeout(load, 2500);
     return () => clearTimeout(timer);
@@ -134,7 +134,7 @@ export default function Wrapper({ product: p, packs, stage, onStart, onCut, onLa
           className="wrapper-bar absolute left-[var(--friend)] top-[8%] h-[96%] w-[113.6%]"
           onAnimationEnd={(e) => e.target === e.currentTarget && onLanded()}
         >
-          <Image src="/images/real/bar-front.webp" alt="" width={600} height={880} sizes="(min-width: 1024px) 200px, 30vw" className="wrapper-choc absolute left-[25%] top-[17.5%] h-[65%] w-[50%]" loading="eager" />
+          <Image src="/images/real/bar-gloss.webp" alt="" width={600} height={880} sizes="(min-width: 1024px) 200px, 30vw" className="wrapper-choc absolute left-[25%] top-[17.5%] h-[65%] w-[50%]" loading="eager" />
           {/* The same bar turning in the air: 24 pictures side by side, played one after another */}
           <span className="wrapper-turn absolute left-[25%] top-[17.5%] h-[65%] w-[50%]" />
           <Image src={p.character.image} alt={shut ? "" : `${p.character.name}, a smiling chocolate bar, standing in front of the empty ${p.name} wrapper`} width={900} height={1042} sizes="(min-width: 1024px) 380px, 60vw" className="wrapper-friend food absolute inset-0 h-full w-full" loading="eager" />

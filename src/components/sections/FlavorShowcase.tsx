@@ -21,12 +21,11 @@ export default function FlavorShowcase() {
               <Image src={p.photo} alt="" width={640} height={640} sizes="176px" className="food absolute -bottom-8 -left-16 h-auto w-32 sm:-left-24 sm:w-44 md:max-lg:-left-10 md:max-lg:w-24 lg:max-xl:-left-10 lg:max-xl:w-36" />
             </div>
             <p className="mt-12 text-balance font-display text-2xl leading-tight md:max-lg:text-xl">{p.tagline}</p>
-            <p className="mt-2 max-w-xs text-lg leading-relaxed">{p.description}</p>
+            <p className="mt-2 max-w-sm text-balance text-lg leading-relaxed">{p.description}</p>
             <div className="mt-auto w-full max-w-xs">
-              <AddToBox product={{ id: p.id, name: p.name }} />
-              <Link href={`/flavours/${p.id}`} aria-label={`Taste and label: ${p.name}`} className="mx-auto mt-3 flex min-h-11 w-fit items-center font-bold underline underline-offset-4">
-                Taste and label
-              </Link>
+              <AddToBox product={{ id: p.id, name: p.name }}>
+                <Link href={`/flavours/${p.id}`} aria-label={`Taste and label: ${p.name}`}>Taste and label</Link>
+              </AddToBox>
             </div>
           </li>
         ))}

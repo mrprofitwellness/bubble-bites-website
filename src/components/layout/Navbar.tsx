@@ -35,8 +35,8 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-milk">
-      {/* The bottom edge is cut like a wrapper */}
-      <span className="absolute inset-x-0 top-[calc(100%-1px)] h-[calc(var(--tooth)/2)] bg-[conic-gradient(from_-45deg_at_50%_100%,var(--milk)_90deg,transparent_0)] bg-[length:var(--tooth)_100%] bg-[position:50%_0]" aria-hidden />
+      {/* The bottom edge is cut like a wrapper. The clip removes a thin line, see .crimp in globals.css */}
+      <span className="absolute inset-x-0 top-[calc(100%-1px)] h-[calc(var(--tooth)/2+2px)] [clip-path:inset(0_0_1px)] bg-[conic-gradient(from_-45deg_at_50%_calc(100%-2px),var(--milk)_90deg,transparent_0)] bg-[length:var(--tooth)_100%] bg-[position:50%_0] bg-repeat-x" aria-hidden />
       <nav aria-label="Main" className="relative edge py-2">
         <div className="flex items-center justify-between gap-2">
           <Link href="/" onClick={() => setOpen(false)} className="flex min-h-12 items-center">
