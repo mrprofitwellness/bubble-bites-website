@@ -24,9 +24,9 @@ export default function BrandStory() {
         <div data-reveal>
           <h2 className="title">Snack smart. Play hard.</h2>
           <div className="mt-6 max-w-xl space-y-4 text-lg font-medium leading-relaxed sm:text-xl">
-            <p>Kids love snacks. But most are either full of sugar or taste like cardboard.</p>
+            <p>Kids love chocolate. Parents would love it with less sugar.</p>
             <p>So we took dark chocolate, left out the sugar, and added Shankhpushpi and Brahmi, two herbs Indian families already know.</p>
-            <p>Bubble Bites is made in India by <a href={brandInfo.parentUrl} target="_blank" rel="noopener" className="whitespace-nowrap font-bold underline underline-offset-4">Mr. Pro-Fit Wellness</a>.</p>
+            <p>Bubble Bites is made in India and is a brand by <a href={brandInfo.parentUrl} target="_blank" rel="noopener" className="whitespace-nowrap font-bold underline underline-offset-4">Mr. Pro-Fit Wellness</a>.</p>
             <Link href="/our-story" className="slab slab-sm press btn mt-3 [--c:var(--sun)]">Read our story</Link>
           </div>
         </div>

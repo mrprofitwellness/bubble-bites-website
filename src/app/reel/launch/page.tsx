@@ -353,7 +353,7 @@ export default function LaunchReel() {
                 Snack Smart. Play Hard.
               </p>
               <p className="text-white/30 text-xs mb-8">
-                Sugar-Free Protein Chocolate Bars
+                Sugar-Free Chocolate Bars
               </p>
 
               <div className="flex flex-col gap-2 text-sm">
@@ -377,7 +377,7 @@ export default function LaunchReel() {
                 transition={{ delay: 1.5 }}
                 className="text-white/15 text-[10px] mt-4"
               >
-                🇮🇳 Made in India · FSSAI Certified
+                🇮🇳 Made in India
               </motion.p>
             </motion.div>
           </motion.div>

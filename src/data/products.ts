@@ -24,7 +24,7 @@ export const products: Product[] = [
     id: "orange",
     name: "Orange",
     weight: "13g",
-    tagline: "Zesty orange, smooth chocolate",
+    tagline: "Zesty orange flavour, smooth chocolate",
     description: "Bright citrus flavour melted into smooth dark chocolate. The cheerful one.",
     flavouring: "Orange Flavour",
     packagingInner: "/images/packaging/orange-pack.webp",
@@ -38,7 +38,7 @@ export const products: Product[] = [
     id: "hazelnut",
     name: "Hazelnut",
     weight: "13g",
-    tagline: "Toasty hazelnut, rich chocolate",
+    tagline: "Toasty hazelnut flavour, rich chocolate",
     description: "Warm, nutty hazelnut flavour in rich dark chocolate. The cosy one.",
     flavouring: "Hazelnut Flavour",
     packagingInner: "/images/packaging/hazelnut-pack.webp",
@@ -79,6 +79,14 @@ export const nutrition = [
   { nutrient: "Trans fat", per100g: "0.1 g", perServing: "0.02 g", rda: "0.8%" },
   { nutrient: "Cholesterol", per100g: "0 mg", perServing: "0 mg", rda: "–" },
   { nutrient: "Sodium", per100g: "2.25 mg", perServing: "0.34 mg", rda: "0.127%" },
+];
+
+/** Printed on the pack. Food rules ask for these to be shown online before someone buys. */
+export const packDetails = [
+  { label: "Made by", text: "Lerel Health Foods LLP, 55, Amrut Udhyog Nagar 1, Kholvad, Laskana, Kamrej, Surat, Gujarat 394190" },
+  { label: "Marketed by", text: "Mr. Pro-Fit Wellness, Plot No. C-48, S.K. Park Soc., Kathodara, Kamrej, Surat 394326. FSSAI Lic. No. 10725997000923" },
+  { label: "Net weight", text: "13g" },
+  { label: "Country of origin", text: "India" },
 ];
 
 export const brandInfo = {

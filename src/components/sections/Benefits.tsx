@@ -3,7 +3,7 @@ import Image from "next/image";
 const facts = [
   { big: "0g", title: "sugar in every bar", text: "No added sugar and no total sugar. The sweetness comes from maltitol, a sugar alcohol." },
   { big: "13g", title: "and small on purpose", text: "It slips into a lunchbox, a pocket or a cricket kit, and still leaves room for dinner." },
-  { big: "2", title: "herbs your nani knows", text: "Shankhpushpi and Brahmi, used in Ayurveda for generations and traditionally linked with memory and focus." },
+  { big: "2", title: "herbs your nani knows", text: "Shankhpushpi and Brahmi, two plants used in Ayurveda for generations. Here they are part of a chocolate bar, not a medicine." },
 ];
 
 export default function Benefits() {

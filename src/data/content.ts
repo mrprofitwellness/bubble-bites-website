@@ -5,14 +5,14 @@ import type { Product } from "./products";
 
 export const flavourNotes: Record<Product["id"], { first: string; then: string; finish: string; story: string; pairs: string[] }> = {
   orange: {
-    first: "Bright, juicy orange",
+    first: "Bright orange flavour",
     then: "Smooth dark chocolate",
     finish: "A little zing",
     story: "Chocolate and orange have been best friends for a very long time. Ours keeps the orange loud and the chocolate smooth, so it tastes like a sunny day in a wrapper.",
     pairs: ["A glass of cold milk", "Apple slices", "The first day of the holidays"],
   },
   hazelnut: {
-    first: "Warm, toasty hazelnut",
+    first: "Warm, toasty hazelnut flavour",
     then: "Rich dark chocolate",
     finish: "Soft and nutty",
     story: "This is the bar for kids who scrape the last bit out of the chocolate spread jar. Toasty hazelnut flavour, rich dark chocolate and nothing complicated.",
@@ -42,7 +42,7 @@ export const ingredientGroups = [
     slab: "var(--sky)",
     image: "/images/real/maltitol.webp",
     items: [
-      { name: "Maltitol", text: "A sweetener called a sugar alcohol, or polyol. It tastes close to sugar, has fewer calories per gram, and the bacteria that cause tooth decay can't feed on it easily." },
+      { name: "Maltitol", text: "A sweetener called a sugar alcohol, or polyol. It tastes close to sugar and has fewer calories per gram." },
       { name: "Worth knowing", text: "Polyols may have a laxative effect. Too much can upset a small tummy, so treat this as a one-bar snack." },
     ],
   },
@@ -51,8 +51,8 @@ export const ingredientGroups = [
     slab: "var(--leaf)",
     image: "/images/real/herbs.webp",
     items: [
-      { name: "Shankhpushpi", text: "A small flowering plant used in Ayurveda for generations. Traditional texts link it with memory and calm. Modern studies in people are still few." },
-      { name: "Brahmi", text: "A creeping herb that grows in wet places, also known as Bacopa. It is traditionally linked with learning and focus. Early research is interesting, but it is not settled, so we won't promise better marks." },
+      { name: "Shankhpushpi", text: "A small flowering plant used in Ayurveda for generations. We don't claim any health benefit from the amount in a chocolate bar." },
+      { name: "Brahmi", text: "A creeping herb that grows in wet places, also known as Bacopa. It has a long history in Ayurveda too. We make no health claim for it, and no promises about better marks." },
     ],
   },
   {
@@ -69,7 +69,6 @@ export const ingredientGroups = [
 
 export const sources = [
   { label: "Maltitol and other sugar alcohols (Health Canada)", href: "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/sugar-substitutes/sugar-alcohols-polyols-polydextrose-used-sweeteners-foods-food-safety.html" },
-  { label: "Brahmi in children and teenagers: a review of trials (Medicines, 2017)", href: "https://pubmed.ncbi.nlm.nih.gov/29165401/" },
   { label: "Shankhpushpi: a review of the research (Frontiers in Pharmacology, 2020)", href: "https://www.frontiersin.org/articles/10.3389/fphar.2020.00171/full" },
 ];
 
@@ -87,18 +86,19 @@ export const faqs = [
     group: "Is it right for my child",
     items: [
       { q: "How many can my child have?", a: "The pack says one serving as and when required, and not in place of meals. Maltitol can have a laxative effect if you eat a lot of it, so start with one bar and see how it goes." },
-      { q: "My child has a food allergy. Is it safe?", a: "Please read the ingredients on the pack and call us before you buy. We would rather answer your question first than have you guess." },
+      { q: "What age is it for?", a: "The pack doesn't give an age. Because the bars contain Shankhpushpi and Brahmi, please ask your doctor before giving one to a child under 5." },
+      { q: "My child has a food allergy. Is it safe?", a: "Please don't buy until you have spoken to us. The pack has no allergen statement yet, and it doesn't say what the lecithin is made from or whether the Hazelnut Flavour comes from nuts." },
       { q: "My child takes medicine. Can they eat it?", a: "Ask your doctor first, because the bars contain Shankhpushpi and Brahmi. This matters most for epilepsy medicine: Shankhpushpi has been reported to affect phenytoin." },
-      { q: "Can a child with diabetes have it?", a: "Speak to your doctor. Maltitol raises blood sugar less than sugar does, but it still raises it." },
-      { q: "Will it make my child smarter?", a: "No chocolate bar can promise that. Shankhpushpi and Brahmi have a long history in Ayurveda and are traditionally linked with memory and focus, but the research in children is still limited." },
+      { q: "Can a child with diabetes have it?", a: "Please ask your doctor first. The bar has 0g sugar on the label, but maltitol is a carbohydrate and can still raise blood sugar." },
+      { q: "Will it make my child smarter?", a: "No. It is a chocolate bar, and we don't claim it does anything for memory, focus or marks." },
     ],
   },
   {
     group: "Buying and storing",
     items: [
-      { q: "How do I order?", a: "Fill your box on our website and send us the list by email, or call us. We'll reply with the price and delivery details." },
+      { q: "How do I order?", a: "Orders are for grown-ups. Fill your box on our website and send us the list by email, or call us. We'll reply with the price and delivery details." },
       { q: "How should I store the bars?", a: "Somewhere cool and dry, away from direct sunlight. In an Indian summer the fridge is the best place." },
-      { q: "Who makes Bubble Bites?", a: "Bubble Bites is a brand by Mr. Pro-Fit Wellness. The bars are made in India." },
+      { q: "Who makes Bubble Bites?", a: "Bubble Bites is a brand by Mr. Pro-Fit Wellness. The bars are made in Surat, India, by Lerel Health Foods LLP." },
     ],
   },
 ];

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   ...seo({
     title: "Bubble Bites: Sugar-Free Chocolate Bars for Kids",
-    description: "Sugar-free 13g dark chocolate bars for kids in Orange, Hazelnut and Dark Chocolate. 0g sugar, made in India by Mr. Pro-Fit Wellness. Build your box.",
+    description: "Sugar-free 13g dark chocolate bars for kids in Orange, Hazelnut and Dark Chocolate. 0g sugar, made in India. A brand by Mr. Pro-Fit Wellness. Build your box.",
     path: "/",
   }),
   authors: [{ name: "Mr. Pro-Fit Wellness", url: "https://mrprofitwellness.com" }],
@@ -83,7 +83,7 @@ const jsonLd = {
       name: "Bubble Bites",
       url: `${siteUrl}/`,
       logo: `${siteUrl}/icon-512.png`,
-      description: "Sugar-free chocolate bars for kids. Made in India by Mr. Pro-Fit Wellness.",
+      description: "Sugar-free chocolate bars for kids, made in India. A brand by Mr. Pro-Fit Wellness.",
       slogan: "Snack Smart. Play Hard.",
       parentOrganization: { "@id": "https://mrprofitwellness.com/#organization" },
       contactPoint: {

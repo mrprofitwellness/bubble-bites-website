@@ -12,7 +12,7 @@ export const metadata = seo({
 });
 
 const promises = [
-  { title: "We print what's true", text: "The full label is on this website, including the numbers that don't flatter us.", slab: "var(--sky)" },
+  { title: "We print what's true", text: "The full ingredients list and nutrition table are on this website, including the numbers that don't flatter us.", slab: "var(--sky)" },
   { title: "We don't sell magic", text: "It's a chocolate bar. It won't top the class for your child, and we'll never say it will.", slab: "var(--sun)" },
   { title: "We keep it small", text: "Thirteen grams is enough to feel like a treat and small enough to still want dinner.", slab: "var(--leaf)" },
 ];
@@ -27,8 +27,8 @@ export default function OurStoryPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div className="space-y-6 text-xl leading-relaxed">
             <h2 className="title">The gap in the snack drawer</h2>
-            <p>Kids love snacks. But look at what&apos;s on offer. On one side, sweets that are mostly sugar. On the other, healthy things that taste like the box they came in.</p>
-            <p>We wanted a third thing: real dark chocolate, with no sugar, in a size that makes sense for a child.</p>
+            <p>Kids love chocolate. Parents often wish it came with less sugar.</p>
+            <p>So we wanted a dark chocolate bar with no sugar, in a size that makes sense for a child.</p>
             <p>Then we added two herbs that many Indian families already know, Shankhpushpi and Brahmi. Ask your nani. She probably has an opinion.</p>
           </div>
           <div data-reveal-each="fan" className="well flex justify-center px-6 py-14 [--c:var(--sky-soft)]">

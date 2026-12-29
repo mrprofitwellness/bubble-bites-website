@@ -6,7 +6,7 @@ import { breadcrumb, seo } from "@/lib/seo";
 
 export const metadata = seo({
   title: "Free Online Games for Kids, No Sign-Up | Bubble Bites",
-  description: "Play four free games for kids: Bubble Pop, Snack Match, Choco Catch and Count to 10. No sign-up, no adverts and nothing to download.",
+  description: "Play four free games for kids: Bubble Pop, Snack Match, Choco Catch and Count to 10. No sign-up, nothing to buy and nothing to download.",
   path: "/games",
 });
 
@@ -26,7 +26,7 @@ export default function GamesPage() {
         </div>
         <div className="mx-auto mt-[calc(var(--gap)/2)] max-w-5xl text-lg leading-relaxed">
           <h2 className="title-sm">For grown-ups</h2>
-          <p className="mt-3 max-w-2xl">The games are free, with no sign-up and nothing to buy inside them. Best scores are saved only on this device.</p>
+          <p className="mt-3 max-w-2xl">The games are made by Bubble Bites, a chocolate brand, so our chocolate appears in them. They are free, with no sign-up and nothing to buy inside them. Best scores are saved only on this device.</p>
         </div>
       </div>
     </>

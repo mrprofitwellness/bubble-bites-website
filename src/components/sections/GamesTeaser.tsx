@@ -7,7 +7,7 @@ export default function GamesTeaser() {
       <div className="mx-auto grid max-w-7xl items-end gap-x-10 lg:grid-cols-[1fr_1.15fr]">
         <div className="lg:self-center lg:pb-[calc(var(--gap)*.8)]">
           <h2 className="title" data-reveal>Dodge the grumpy sugar cubes</h2>
-          <p className="mt-5 max-w-md text-xl leading-relaxed">Four free games for kids. Catch chocolate, pop bubbles, match snacks and count to 10. No adverts and no sign-up.</p>
+          <p className="mt-5 max-w-md text-xl leading-relaxed">Four free games for kids. Catch chocolate, pop bubbles, match snacks and count to 10. No sign-up and nothing to buy.</p>
           <Link href="/games" className="slab slab-sm press btn mt-8 text-ink [--c:var(--sun)]">Play the games</Link>
         </div>
         <div className="relative mx-auto mt-12 aspect-[6/5] w-full max-w-xl lg:mt-0">

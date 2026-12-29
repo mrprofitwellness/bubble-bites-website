@@ -47,7 +47,7 @@ export default async function FlavourPage({ params }: Props) {
     category: "Chocolate Bars",
     weight: { "@type": "QuantitativeValue", value: 13, unitCode: "GRM" },
     brand: { "@type": "Brand", name: "Bubble Bites" },
-    manufacturer: { "@id": "https://mrprofitwellness.com/#organization" },
+    manufacturer: { "@type": "Organization", name: "Lerel Health Foods LLP" },
   };
 
   return (

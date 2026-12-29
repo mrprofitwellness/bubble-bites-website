@@ -31,8 +31,8 @@ export default function GuidePage() {
           <div className="max-w-2xl space-y-12 text-lg leading-relaxed">
             <section>
               <h2 className="title-sm">Is it OK for children?</h2>
-              <p className="mt-3">As an occasional treat, a small sugar-free chocolate is fine for most children. It is still a treat. It doesn&apos;t replace fruit, meals or brushing teeth.</p>
-              <p className="mt-4">Talk to your doctor first if your child has diabetes, a food allergy or a tummy condition, or takes regular medicine.</p>
+              <p className="mt-3">Think of it like any other chocolate: something small, now and then. Sugar-free doesn&apos;t make it a health food. It doesn&apos;t replace fruit, meals or brushing teeth.</p>
+              <p className="mt-4">Talk to your doctor first if your child has diabetes, a food allergy or a tummy condition, takes regular medicine or is under 5.</p>
             </section>
             <section>
               <h2 className="title-sm">Why parents look for less sugar</h2>

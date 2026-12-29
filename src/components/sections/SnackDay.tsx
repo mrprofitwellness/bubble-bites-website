@@ -4,7 +4,7 @@ const day = [
   { time: "7:40", title: "Lunchbox", text: "Tucked in next to the paratha. First thing eaten at break.", image: "lunchbox" },
   { time: "3:15", title: "Home from school", text: "Shoes off, bag down, snack first. Then you hear about the day.", image: "bag" },
   { time: "5:30", title: "Drinks break", text: "Small enough for a cricket kit, quick enough between overs.", image: "ball" },
-  { time: "7:00", title: "Homework done", text: "One bar for the last sum. A fair trade.", image: "book" },
+  { time: "7:00", title: "Homework done", text: "Books away, feet up, something nice before dinner.", image: "book" },
 ];
 
 export default function SnackDay() {
@@ -21,6 +21,7 @@ export default function SnackDay() {
       </div>
       <div className="mx-auto max-w-7xl">
         <h2 className="title max-w-3xl" data-reveal>A day in the life of a very small bar</h2>
+        <p className="mt-4 max-w-xl text-lg leading-relaxed sm:text-xl">Four good moments. Pick one, because one bar is plenty.</p>
         <ol data-reveal-each className="under-title grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {day.map((d) => (
             <li key={d.time} className="lively max-sm:grid max-sm:grid-cols-[8.5rem_1fr] max-sm:items-center max-sm:gap-x-5">

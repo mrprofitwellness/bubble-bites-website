@@ -26,7 +26,7 @@ export default function CTA() {
         <div>
           <h2 className="title">Build your box</h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed sm:text-xl">
-            Pick your bars and send us the list. We&apos;ll reply with the price and delivery details.
+            Pick your bars and send us the list. We&apos;ll reply with the price and delivery details. Under 18? Ask a grown-up to order for you.
           </p>
 
           <div role="group" aria-label="Ready-made mixes" className="mt-7 flex flex-wrap gap-3">

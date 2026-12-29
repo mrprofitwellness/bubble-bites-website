@@ -218,7 +218,7 @@ export default function ReelPage() {
               transition={{ delay: 0.8 }}
               className="text-white/40 text-sm mt-3"
             >
-              Protein Chocolate Bar
+              Sugar-Free Chocolate Bar
             </motion.p>
           </div>
         )}
@@ -383,10 +383,10 @@ export default function ReelPage() {
         {currentScene === "benefits" && (
           <div className="text-center w-full">
             {[
-              { text: "Zero Added Sugar", delay: 0 },
-              { text: "Brain-Boosting Herbs", delay: 0.3 },
-              { text: "Protein-Packed", delay: 0.6 },
-              { text: "FSSAI Certified", delay: 0.9 },
+              { text: "0g Sugar", delay: 0 },
+              { text: "Brahmi & Shankhpushpi", delay: 0.3 },
+              { text: "Little 13g Bars", delay: 0.6 },
+              { text: "Made in India", delay: 0.9 },
             ].map((item) => (
               <motion.div
                 key={item.text}

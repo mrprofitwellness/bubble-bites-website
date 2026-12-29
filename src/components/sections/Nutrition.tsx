@@ -1,4 +1,4 @@
-import { ingredients, nutrition, products, type Product } from "@/data/products";
+import { ingredients, nutrition, packDetails, products, type Product } from "@/data/products";
 
 /** The unit gets a fixed width, so the numbers line up under each other whether they are in g, mg or kcal */
 function Amount({ value }: { value: string }) {
@@ -18,7 +18,7 @@ export default function Nutrition({ only }: { only?: Product["id"] }) {
     <section id="nutrition" className="band crimp on-dark text-milk [--c:var(--choc)]">
       <div className="relative mx-auto grid max-w-7xl items-start grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_1.35fr]">
         <div>
-          <h2 className="title lg:-mt-[.18em]" data-reveal>The whole label, nothing hidden</h2>
+          <h2 className="title lg:-mt-[.18em]" data-reveal>What it&apos;s made of, in numbers</h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed">
             All three flavours share the same recipe and the same numbers. Only the flavouring changes.
           </p>
@@ -33,6 +33,8 @@ export default function Nutrition({ only }: { only?: Product["id"] }) {
                   <li key={p.id}>{p.name} bar also contains: {p.flavouring}.</li>
                 ))}
               </ul>
+              <p className="mt-5 max-w-md rounded-lg border-2 border-sun p-4 text-lg font-bold leading-snug">Contains maltitol, a sweetener. Polyols may have laxative effect.</p>
+              <p className="mt-5 max-w-md text-lg leading-relaxed">Allergies: the pack has no allergen statement yet, so please ask us before you buy.</p>
             </div>
             <div>
               <h3 className="text-2xl font-bold text-sun">Storage</h3>
@@ -63,7 +65,19 @@ export default function Nutrition({ only }: { only?: Product["id"] }) {
               ))}
             </tbody>
           </table>
+          <p className="mt-4 px-2 text-base leading-relaxed text-ink-soft sm:px-4">
+            The label uses a 15g serving and one bar is 13g. % RDA is for an average adult who needs 2,000 kcal a day, not for a child. With 0.57g of protein a serving, this is a chocolate treat and not a source of protein.
+          </p>
         </div>
+
+        <dl className="grid gap-x-10 gap-y-6 border-t border-milk/20 pt-8 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-[1.5fr_1.5fr_.6fr_.8fr]">
+          {packDetails.map((d) => (
+            <div key={d.label}>
+              <dt className="font-bold text-sun">{d.label}</dt>
+              <dd className="mt-1 leading-relaxed">{d.text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
