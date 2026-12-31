@@ -123,8 +123,8 @@ export default function Hero() {
           <p role="status" className="mt-4 text-center font-display text-lg leading-tight lg:mt-3 lg:text-base empty:hidden">
             {stage === "open" && (found.length === products.length ? <>You found all three! <Link href="/make-a-wrapper" className="underline underline-offset-4">Make a wrapper</Link></> : `It's ${p.character.name}! ${found.length} of ${products.length} found`)}
           </p>
-          <div className="mt-2 flex justify-center lg:mt-1">
-            <button ref={toggle} type="button" onClick={() => (open ? setStage("shut") : setChoice(!playing))} className="flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 font-semibold">
+          <div className="mt-3 flex justify-center">
+            <button ref={toggle} type="button" onClick={() => (open ? setStage("shut") : setChoice(!playing))} className="flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border-2 border-ink px-4 font-display text-lg">
               <svg viewBox="0 0 16 16" className="size-3.5 fill-current" aria-hidden>
                 <path d={open ? "M3 3l10 10M13 3 3 13" : playing ? "M3 2h4v12H3zM9 2h4v12H9z" : "M4 2l10 6-10 6z"} className={open ? "stroke-current [stroke-width:3]" : ""} />
               </svg>

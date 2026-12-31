@@ -21,7 +21,7 @@ export default function OurStoryPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Our story", "/our-story")} />
-      <PageHero title="It started with one more please" about="The story of Bubble Bites by Mr. Pro-Fit Wellness" intro="Every parent knows the question. Every parent knows the pause before the answer." image="/images/real/mascot.webp" top="var(--berry)" bottom="var(--caramel)" />
+      <PageHero title="It started with one more please" about="The story of Bubble Bites by Mr. Pro-Fit Wellness" intro="Every parent knows the question. Every parent knows the pause before the answer." image="/images/real/mascot.webp" top="var(--tang)" bottom="var(--caramel)" />
 
       <section className="section">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
@@ -53,12 +53,20 @@ export default function OurStoryPage() {
         </div>
       </section>
       <section className="section">
-        <div className="slab panel mx-auto max-w-7xl [--c:var(--sun)]" data-reveal>
-          <h2 className="title-sm">Made by Mr. Pro-Fit Wellness</h2>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed">
-            Bubble Bites is the children&apos;s chocolate brand of Mr. Pro-Fit Wellness, an Indian health and fitness nutrition company. Every bar is made in India, and your calls and emails go straight to the same team.
-          </p>
-          <a href={brandInfo.parentUrl} target="_blank" rel="noopener" className="slab slab-sm press btn mt-6">Visit Mr. Pro-Fit Wellness</a>
+        <div className="slab panel mx-auto grid max-w-7xl items-center gap-x-12 gap-y-8 lg:grid-cols-[1.3fr_1fr] [--c:var(--sun)]" data-reveal>
+          <div>
+            <h2 className="title-sm">Made by Mr. Pro-Fit Wellness</h2>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed">
+              Bubble Bites is the children&apos;s chocolate brand of Mr. Pro-Fit Wellness, an Indian health and fitness nutrition company. Every bar is made in India, and your calls and emails go straight to the same team.
+            </p>
+            <a href={brandInfo.parentUrl} target="_blank" rel="noopener" className="slab slab-sm press btn mt-6">Visit Mr. Pro-Fit Wellness</a>
+          </div>
+          {/* The three characters fill the wide side of the card */}
+          <div className="flex items-end justify-center" aria-hidden>
+            {products.map((p) => (
+              <Image key={p.id} src={p.character.image} alt="" width={900} height={1042} sizes="160px" className="food h-auto w-[30%] max-w-40" />
+            ))}
+          </div>
         </div>
       </section>
       <CTA />

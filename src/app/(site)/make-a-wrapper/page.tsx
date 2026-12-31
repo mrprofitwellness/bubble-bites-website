@@ -13,7 +13,7 @@ export default function MakeAWrapperPage() {
   return (
     <>
       <JsonLd data={breadcrumb("Make a wrapper", "/make-a-wrapper")} />
-      <PageHero title="Make your own wrapper" intro="You're the boss of the chocolate factory now. What does your bar look like?" top="#6f4bd8" bottom="#ff7fb0" />
+      <PageHero title="Make your own wrapper" intro="You're the boss of the chocolate factory now. What does your bar look like?" top="#46302a" bottom="var(--sun)" />
       <div className="section !pb-[var(--gap)]">
         <WrapperMaker />
         <div className="mx-auto mt-[calc(var(--gap)/2)] max-w-7xl text-lg leading-relaxed">
