@@ -6,13 +6,14 @@ const link = "flex min-h-11 items-center underline-offset-4 hover:underline";
 
 const columns = [
   { title: "Bars", links: [...products.map((p) => ({ label: p.name, href: `/flavours/${p.id}` })), { label: "Build your box", href: "/#contact" }] },
-  { title: "Good to know", links: [{ label: "Ingredients", href: "/ingredients" }, { label: "Nutrition facts", href: "/#nutrition" }, { label: "For parents", href: "/parents" }, { label: "Sugar-free guide", href: "/sugar-free-chocolate-for-kids" }, { label: "Snack ideas", href: "/snack-ideas" }, { label: "Games", href: "/games" }, { label: "Make a wrapper", href: "/make-a-wrapper" }, { label: "Our story", href: "/our-story" }, { label: "Privacy", href: "/privacy" }] },
+  { title: "Fun stuff", links: [{ label: "Games", href: "/games" }, { label: "Make a wrapper", href: "/make-a-wrapper" }, { label: "Snack ideas", href: "/snack-ideas" }, { label: "Our story", href: "/our-story" }] },
+  { title: "Good to know", links: [{ label: "Ingredients", href: "/ingredients" }, { label: "Nutrition facts", href: "/#nutrition" }, { label: "For parents", href: "/parents" }, { label: "Sugar-free guide", href: "/sugar-free-chocolate-for-kids" }, { label: "Privacy", href: "/privacy" }] },
 ];
 
 export default function Footer() {
   return (
     <footer className="band crimp on-dark !pb-10 [--c:var(--choc)] text-milk">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]">
         <div className="max-lg:col-span-full">
           <Image src="/images/logos/logo-full.webp" alt="Bubble Bites" width={1200} height={668} sizes="224px" className="h-auto w-56" />
           <p className="mt-5 max-w-xs leading-relaxed">{brandInfo.description}</p>
@@ -25,9 +26,9 @@ export default function Footer() {
             ))}
           </nav>
         ))}
-        <div className="max-md:col-span-2">
+        <div>
           <h2 className="font-display mb-1.5 text-xl font-bold leading-none text-sun">Say hello</h2>
-          <a href={`mailto:${brandInfo.email}`} className={link}>{brandInfo.email}</a>
+          <a href={`mailto:${brandInfo.email}`} className={link}><span className="lg:hidden">Email us</span><span className="max-lg:hidden">{brandInfo.email}</span></a>
           <a href={`tel:${brandInfo.phone.replace(/\s/g, "")}`} className={link}>{brandInfo.phone}</a>
           <a href={brandInfo.parentUrl} target="_blank" rel="noopener" className={link}>{brandInfo.parentCompany}</a>
         </div>

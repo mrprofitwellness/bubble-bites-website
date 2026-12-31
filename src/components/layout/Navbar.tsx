@@ -42,7 +42,7 @@ export default function Navbar() {
           <Link href="/" onClick={() => setOpen(false)} className="flex min-h-12 items-center">
             {/* Taller than the bar on purpose: the negative margin stops it stretching the bar.
                 Keep it free of rotation and CSS filters, which blur it on standard-resolution screens. */}
-            <Image src="/images/logos/logo-header.svg" alt="Bubble Bites home" width={676} height={364} className="relative z-10 -mb-8 -mt-1 h-auto w-28 sm:-mb-12 sm:w-40 lg:w-44" priority />
+            <Image src="/images/logos/logo-header.svg" alt="Bubble Bites home" width={676} height={364} className="relative z-10 -mb-8 -mt-1 h-auto w-28 max-sm:-mb-6 max-sm:-mt-3 sm:-mb-12 sm:w-40 lg:w-44" priority />
           </Link>
 
           <div className="hidden items-center lg:flex">
@@ -68,7 +68,7 @@ export default function Navbar() {
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="flex min-h-12 min-w-16 items-center justify-center rounded-lg px-2 font-display text-lg lg:hidden"
+              className="flex min-h-11 min-w-16 items-center justify-center rounded-lg border-2 border-ink px-2 font-display text-lg lg:hidden"
             >
               {open ? "Close" : "Menu"}
             </button>

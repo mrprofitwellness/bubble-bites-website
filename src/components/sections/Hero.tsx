@@ -60,7 +60,7 @@ export default function Hero() {
       <div className="absolute inset-x-0 top-0 -z-10 h-[62%] transition-colors duration-500 max-lg:hidden" style={{ backgroundColor: p.top }} aria-hidden />
 
       {/* A poster: the pack stands in the middle, the headline runs past it on both sides */}
-      <div className="edge grid pt-24 [--w:clamp(8.25rem,(100svh-19rem)*.48,min(52vw,18rem))] flat:[--w:clamp(8.25rem,(100svh-6rem)*.48,26vw)] lg:[--w:min(23vw,38svh,20rem)] flat:grid-cols-[1.25fr_1fr] flat:grid-rows-[auto_auto_1fr] flat:gap-x-8 flat:pt-20 lg:[--h:clamp(42rem,100svh,60rem)] lg:h-[var(--h)] lg:grid-cols-[1fr_minmax(0,24rem)_1fr] lg:grid-rows-[62%_38%] lg:gap-x-6 xl:grid-cols-[1fr_minmax(0,29rem)_1fr] xl:gap-x-8 lg:pt-0">
+      <div className="edge grid pt-24 [--w:clamp(8.25rem,(100svh-21rem)*.48,min(52vw,18rem))] flat:[--w:clamp(8.25rem,(100svh-6rem)*.48,26vw)] lg:[--w:min(23vw,38svh,20rem)] flat:grid-cols-[1.25fr_1fr] flat:grid-rows-[auto_auto_1fr] flat:gap-x-8 flat:pt-20 lg:[--h:clamp(42rem,100svh,60rem)] lg:h-[var(--h)] lg:grid-cols-[1fr_minmax(0,24rem)_1fr] lg:grid-rows-[62%_38%] lg:gap-x-6 xl:grid-cols-[1fr_minmax(0,29rem)_1fr] xl:gap-x-8 lg:pt-0">
         <h1 className="relative text-[11vw] leading-[.95] text-milk max-lg:pt-2 max-lg:text-center flat:flex flat:h-[calc(var(--w)*1.253)] flat:flex-col flat:justify-end flat:pb-5 flat:pt-0 flat:text-left flat:text-[5.4vw] lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:grid lg:grid-cols-subgrid lg:self-end lg:pb-12 lg:text-[min(5.8vw,11svh,5.4rem)]">
           <span className="enter block">
             All the <span className="lg:whitespace-nowrap">chocolate.</span>
@@ -85,17 +85,18 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="enter relative pb-10 pt-4 [animation-delay:160ms] max-lg:row-start-4 flat:col-start-1 flat:row-start-3 lg:col-start-1 lg:row-start-2 lg:pt-8">
-          <p className="max-w-md text-lg font-medium leading-relaxed lg:max-w-[20rem] lg:max-xl:text-base">
+        {/* On upright phones this box is taken apart: the buttons sit right under the pack, the flavour picker next, the words last */}
+        <div className="enter relative pb-10 pt-4 [animation-delay:160ms] max-lg:contents flat:block flat:col-start-1 flat:row-start-3 lg:col-start-1 lg:row-start-2 lg:pt-8">
+          <p className="max-w-md text-lg font-medium leading-relaxed max-lg:row-start-5 max-lg:pb-10 max-lg:pt-4 flat:p-0 lg:max-w-[20rem] lg:max-xl:text-base">
             Bubble Bites are little 13g sugar-free chocolate bars for kids, made for lunchboxes, park days and the walk home from school.
           </p>
-          <div className="mt-6 flex flex-wrap gap-4 lg:gap-3 lg:max-xl:mt-5 lg:max-xl:gap-2 lg:max-xl:[&>a]:px-3 lg:max-xl:[&>a]:text-base xl:[&>a]:px-5">
+          <div className="mt-6 flex flex-wrap gap-4 max-lg:row-start-3 max-lg:mt-0 max-lg:pt-3 flat:mt-6 flat:pt-0 lg:gap-3 lg:max-xl:mt-5 lg:max-xl:gap-2 lg:max-xl:[&>a]:px-3 lg:max-xl:[&>a]:text-base xl:[&>a]:px-5">
             <a href="#flavors" className="slab slab-sm press btn max-sm:flex-1 [--c:var(--sun)]">Pick your bars</a>
             <a href="#nutrition" className="slab slab-sm press btn max-sm:flex-1">Read the label</a>
           </div>
         </div>
 
-        <div className="relative max-lg:row-start-3 max-lg:pb-2 max-lg:pt-4 flat:col-start-1 flat:row-start-2 lg:col-start-3 lg:row-start-2 lg:pt-8">
+        <div className="relative max-lg:row-start-4 max-lg:pb-2 max-lg:pt-6 flat:col-start-1 flat:row-start-2 lg:col-start-3 lg:row-start-2 lg:pt-8">
           <div role="group" aria-label="Pick a flavour to preview" className="grid grid-cols-3 gap-3 lg:max-xl:gap-2">
             {products.map((f, i) => (
               <button

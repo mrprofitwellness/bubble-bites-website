@@ -61,7 +61,7 @@ export default async function FlavourPage({ params }: Props) {
             <span className="mt-4 block text-2xl leading-tight sm:text-3xl">Sugar-free dark chocolate bar for kids</span>
             <span className="absolute -inset-x-[100vw] inset-y-0 -z-10" style={{ backgroundColor: p.top }} aria-hidden />
           </h1>
-          <div className="pb-14 pt-8 md:col-start-1 md:pb-20">
+          <div className="pb-14 pt-2 md:col-start-1 md:pb-20 md:pt-8">
             <p className="font-display text-2xl">{p.tagline}</p>
             <p className="mt-3 max-w-lg text-lg leading-relaxed sm:text-xl">{notes.story}</p>
             <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
@@ -74,7 +74,9 @@ export default async function FlavourPage({ params }: Props) {
             </dl>
             <div className="mt-6 max-w-xs"><AddToBox product={{ id: p.id, name: p.name }} /></div>
           </div>
-          <div className="relative mx-auto mb-24 w-[min(52vw,13rem)] max-md:mt-32 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-56 md:w-[min(68%,18rem)] md:self-center">
+          <div className="relative mx-auto mb-24 w-[min(52vw,13rem)] max-md:row-start-2 max-md:mb-20 max-md:mt-32 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-56 md:w-[min(68%,18rem)] md:self-center">
+            {/* On phones the top colour carries on behind the pack and stops where the pack's own colours change */}
+            <span className="absolute -inset-x-[100vw] -top-32 bottom-[57.4%] -z-10 md:hidden" style={{ backgroundColor: p.top }} aria-hidden />
             <OpenMe id={p.id} />
             <Image src={p.photo} alt="" width={640} height={640} sizes="200px" className="food pointer-events-none absolute -bottom-[7%] -left-[46%] h-auto w-[56%]" priority />
           </div>

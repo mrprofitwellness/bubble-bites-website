@@ -8,10 +8,10 @@ export default function FlavorShowcase() {
     <section id="flavors" className="band crimp !px-0 !pb-0">
       <h2 className="title edge" data-reveal>Three flavours. Expect arguments.</h2>
 
-      {/* Three wrappers side by side, edge to edge */}
-      <ul className="under-title grid md:grid-cols-3">
+      {/* Three wrappers side by side, edge to edge. On phones they sit in one row to swipe, with the next one peeking in */}
+      <ul className="under-title grid max-md:snap-x max-md:snap-mandatory max-md:auto-cols-[86%] max-md:grid-flow-col max-md:overflow-x-auto max-md:overscroll-x-contain max-md:[scrollbar-width:none] md:grid-cols-3">
         {products.map((p) => (
-          <li key={p.id} data-pack-area className="lively relative isolate flex flex-col items-center overflow-hidden px-5 pb-12 pt-10 text-center sm:pt-14 md:max-lg:px-6 md:max-lg:pt-10" style={{ backgroundColor: p.bottom }}>
+          <li key={p.id} data-pack-area className="lively relative isolate flex max-md:snap-center flex-col items-center overflow-hidden px-5 pb-12 pt-10 text-center sm:pt-14 md:max-lg:px-6 md:max-lg:pt-10" style={{ backgroundColor: p.bottom }}>
             <div className="absolute inset-x-0 top-0 -z-10 h-[23rem] sm:h-[27rem] md:max-lg:h-[17.5rem]" style={{ backgroundColor: p.top }} aria-hidden />
             <h3 className="whitespace-nowrap text-[clamp(2.75rem,3.9vw,4rem)] leading-none text-milk md:max-lg:text-[min(3.7vw,2.25rem)]">
               <Link href={`/flavours/${p.id}`} className="inline-block py-1 md:max-lg:py-2 underline-offset-8 hover:underline">{p.name}</Link>
