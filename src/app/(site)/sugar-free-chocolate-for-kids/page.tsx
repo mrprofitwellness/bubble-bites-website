@@ -23,12 +23,15 @@ export default function GuidePage() {
   return (
     <>
       <JsonLd data={breadcrumb("Sugar-free chocolate for kids", path)} />
-      <JsonLd data={article("Sugar-free chocolate for kids: a parent's guide", description, path)} />
+      <JsonLd data={article("Sugar-free chocolate for kids: a parent's guide", description, path, "2026-12-24", "2026-12-31")} />
       <PageHero title="Sugar-free chocolate for kids, explained" intro="We make one, so we're not neutral. That's why this guide includes the awkward bits too." image="/images/real/maltitol.webp" top="var(--choc)" bottom="var(--caramel)" />
 
       <article className="section">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl space-y-12 text-lg leading-relaxed">
+            <p className="slab card text-xl leading-relaxed [--c:var(--sun)]">
+              <strong>The short answer:</strong> sugar-free chocolate is fine for most children as a small treat now and then. It is still chocolate, with the same fat and calories. Most sugar-free bars are sweetened with a sugar alcohol such as maltitol, and too much of that can upset a small tummy.
+            </p>
             <section>
               <h2 className="title-sm">Is it OK for children?</h2>
               <p className="mt-3">Think of it like any other chocolate: something small, now and then. Sugar-free doesn&apos;t make it a health food. It doesn&apos;t replace fruit, meals or brushing teeth.</p>
@@ -50,6 +53,20 @@ export default function GuidePage() {
               <p className="mt-3">Maltitol is a sugar alcohol, also called a polyol. It tastes close to sugar and has fewer calories per gram. It counts as a carbohydrate on the label, and it still raises blood sugar, only less than sugar does.</p>
               <p className="mt-4">Eat a lot of it and it can have a laxative effect. Small tummies notice sooner, so start with one small bar and see how it goes.</p>
             </section>
+            <section>
+              <h2 className="title-sm">How much is sensible?</h2>
+              <p className="mt-3">One small bar at a time is a good rule. Health Canada says that whether a sugar alcohol upsets the stomach depends on how much you eat, so the first time, give one bar and wait a day before offering another.</p>
+              <p className="mt-4">In India, a pack sweetened this way has to carry the line &quot;Polyols may have laxative effect&quot;. If you see it, the bar contains a sugar alcohol.</p>
+            </section>
+            <section>
+              <h2 className="title-sm">Is it better for teeth?</h2>
+              <p className="mt-3">Mouth bacteria can&apos;t easily turn sugar alcohols into the acid that causes decay, so Health Canada describes them as not promoting tooth decay. That is a fact about the sweetener, not a promise about any chocolate bar, ours included. Chocolate still sticks to teeth, and brushing still matters.</p>
+            </section>
+            <section>
+              <h2 className="title-sm">Other sweeteners you may see</h2>
+              <p className="mt-3">Maltitol is the most common one in sugar-free chocolate, but not the only one. Erythritol, xylitol and sorbitol are also sugar alcohols, and the same &quot;not too much&quot; rule applies. Stevia comes from a plant leaf and is not a sugar alcohol. Many bars mix two of these.</p>
+              <p className="mt-4">One warning for pet owners: xylitol is dangerous for dogs, so keep any sugar-free sweets out of their reach.</p>
+            </section>
           </div>
 
           <h2 className="title mt-[calc(var(--gap)/2)]" data-reveal>Four things to check on any label</h2>
@@ -68,6 +85,13 @@ export default function GuidePage() {
             <p className="mt-4">
               See <Link href="/ingredients" className={link}>every ingredient and the full label</Link>, or the <Link href="/parents" className={link}>questions parents ask us</Link>.
             </p>
+
+            <h2 className="title-sm mt-12">Where we checked our facts</h2>
+            <ul className="mt-4 space-y-2">
+              <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center py-1 underline underline-offset-4">Healthy diet fact sheet (World Health Organization)</a></li>
+              <li><a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/sugar-substitutes/sugar-alcohols-polyols-polydextrose-used-sweeteners-foods-food-safety.html" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center py-1 underline underline-offset-4">Sugar alcohols used as sweeteners (Health Canada)</a></li>
+            </ul>
+            <p className="mt-4 text-base">Written by the Bubble Bites team at Mr. Pro-Fit Wellness. Last checked on 31 December 2026. This guide is general information and not medical advice.</p>
           </div>
         </div>
       </article>

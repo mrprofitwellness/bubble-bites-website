@@ -21,12 +21,14 @@ export function seo({ title, description, path }: { title: string; description: 
 }
 
 /** A guide written by us */
-export const article = (headline: string, description: string, path: string) => ({
+export const article = (headline: string, description: string, path: string, published: string, modified: string) => ({
   "@context": "https://schema.org",
   "@type": "Article",
   headline,
   description,
   inLanguage: "en-IN",
+  datePublished: published,
+  dateModified: modified,
   image: `${siteUrl}/og-image.png`,
   mainEntityOfPage: siteUrl + path,
   author: { "@id": `${siteUrl}/#organization` },
