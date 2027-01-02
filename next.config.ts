@@ -15,6 +15,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // A changed picture always gets a new file name, so browsers may keep pictures for a month
+  images: { minimumCacheTTL: 2592000 },
   async headers() {
     return [
       {
@@ -26,6 +28,7 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] },
     ];
   },
   async redirects() {

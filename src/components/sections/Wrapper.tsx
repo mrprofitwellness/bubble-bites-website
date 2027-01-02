@@ -134,17 +134,17 @@ export default function Wrapper({ product: p, packs, stage, onStart, onCut, onLa
           className="wrapper-bar absolute left-[var(--friend)] top-[8%] h-[96%] w-[113.6%]"
           onAnimationEnd={(e) => e.target === e.currentTarget && onLanded()}
         >
-          <Image src="/images/real/bar-gloss.webp" alt="" width={600} height={880} sizes="(min-width: 1024px) 200px, 30vw" className="wrapper-choc absolute left-[25%] top-[17.5%] h-[65%] w-[50%]" loading="eager" />
+          <Image src="/images/real/bar-gloss.webp" alt="" width={600} height={880} sizes="(min-width: 1024px) 200px, 30vw" className="wrapper-choc absolute left-[25%] top-[17.5%] h-[65%] w-[50%]" loading="eager" fetchPriority="low" />
           {/* The same bar turning in the air: 24 pictures side by side, played one after another */}
           <span className="wrapper-turn absolute left-[25%] top-[17.5%] h-[65%] w-[50%]" />
-          <Image src={p.character.image} alt={shut ? "" : `${p.character.name}, a smiling chocolate bar, standing in front of the empty ${p.name} wrapper`} width={900} height={1042} sizes="(min-width: 1024px) 380px, 60vw" className="wrapper-friend food absolute inset-0 h-full w-full" loading="eager" />
+          <Image src={p.character.image} alt={shut ? "" : `${p.character.name}, a smiling chocolate bar, standing in front of the empty ${p.name} wrapper`} width={900} height={1042} sizes="(min-width: 1024px) 380px, 60vw" className="wrapper-friend food absolute inset-0 h-full w-full" loading="eager" fetchPriority="low" />
         </div>
 
         <div className="wrapper-pack absolute inset-0 z-[2]">
           {packs.map((f) => (
             <div key={f.id} className={`absolute inset-0 ${f.id === p.id ? (landing ? "land" : "") : "invisible"}`}>
-              <Image data-front={f.id} data-pack={f.id === p.id ? "" : undefined} src={f.packagingInner} alt={`${f.name} Bubble Bites bar, ${f.weight}`} width={730} height={1000} sizes={PACK} style={{ clipPath: below }} className="wrapper-front absolute inset-0 h-full w-full" priority={f.id === packs[0].id} loading={f.id === packs[0].id ? undefined : "eager"} />
-              {shut && <Image src={f.packagingInner} alt="" width={730} height={1000} sizes={PACK} loading="eager" style={{ clipPath: strip }} className="wrapper-strip absolute inset-0 h-full w-full" />}
+              <Image data-front={f.id} data-pack={f.id === p.id ? "" : undefined} src={f.packagingInner} alt={`${f.name} Bubble Bites bar, ${f.weight}`} width={730} height={1000} sizes={PACK} style={{ clipPath: below }} className="wrapper-front absolute inset-0 h-full w-full" loading="eager" fetchPriority={f.id === packs[0].id ? "high" : "low"} />
+              {shut && <Image src={f.packagingInner} alt="" width={730} height={1000} sizes={PACK} loading="eager" fetchPriority={f.id === packs[0].id ? "high" : "low"} style={{ clipPath: strip }} className="wrapper-strip absolute inset-0 h-full w-full" />}
             </div>
           ))}
           {!shut && <Image src={`/images/real/opened-${p.id}.webp`} alt="" width={730} height={1000} sizes={PACK} className="absolute inset-0 h-full w-full" loading="eager" />}
